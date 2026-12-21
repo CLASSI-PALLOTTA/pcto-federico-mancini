@@ -1,0 +1,330 @@
+/* =========================================================
+   LAYOUT: come sono disposti gli elementi della pagina.
+   Uso l'approccio "mobile first": prima scrivo lo stile per
+   il telefono, poi in fondo con @media aggiungo le modifiche
+   per gli schermi più larghi (tablet e computer).
+   ========================================================= */
+
+/* --- Impostazioni di base --- */
+
+/* box-sizing: border-box fa sì che bordi e spazi interni siano
+   compresi nella larghezza di un elemento: così i calcoli sono più semplici */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* scroll-padding-top evita che il titolo di una sezione finisca
+   nascosto sotto il menu fisso in alto. Serve quando JavaScript
+   non funziona e le sezioni sono tutte una sotto l'altra */
+html {
+  scroll-padding-top: var(--altezza-menu);
+}
+
+body {
+  margin: 0;
+  background-color: var(--colore-sfondo);
+  color: var(--colore-testo);
+  font-family: var(--font-testo);
+  font-size: 1.0625rem;  /* circa 17px: un po' più grande del normale per leggere meglio */
+  line-height: 1.6;      /* spazio tra le righe */
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titoli);
+  line-height: 1.2;
+}
+
+/* Le immagini non escono mai dal loro contenitore (importante su telefono) */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--colore-accento);
+}
+
+/* Contorno ben visibile quando si naviga con la tastiera (tasto Tab) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--colore-accento);
+  outline-offset: 2px;
+}
+
+/* --- Contenitore: tiene il contenuto centrato e non troppo largo --- */
+.contenitore {
+  max-width: var(--larghezza-massima);
+  margin: 0 auto;                    /* auto a destra e sinistra = centrato */
+  padding: 0 var(--spazio-medio);    /* un po' di spazio ai lati su telefono */
+}
+
+/* =========================================================
+   INTESTAZIONE E MENU
+   ========================================================= */
+
+/* position: sticky tiene la barra attaccata in alto mentre scorro.
+   z-index alto la mette "sopra" il resto della pagina */
+.intestazione {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--colore-sfondo);
+  border-bottom: 1px solid var(--colore-bordo);
+}
+
+/* Flexbox mette nome e pulsante del menu sulla stessa riga,
+   uno a sinistra e uno a destra (space-between).
+   flex-wrap: wrap permette al menu aperto di andare a capo sotto */
+.intestazione__riga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--altezza-menu);
+}
+
+.intestazione__nome {
+  font-family: var(--font-titoli);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--colore-testo);
+  text-decoration: none;
+}
+
+/* Pulsante "Menu" (si vede solo su telefono) */
+.menu-pulsante {
+  font: inherit;
+  font-weight: 600;
+  padding: var(--spazio-piccolo) var(--spazio-medio);
+  background: none;
+  color: var(--colore-accento);
+  border: 2px solid var(--colore-accento);
+  border-radius: var(--raggio-bordi);
+  cursor: pointer;
+}
+
+/* Su telefono il menu è nascosto finché non si preme il pulsante.
+   width: 100% lo fa andare su una riga tutta sua sotto al nome */
+.menu {
+  display: none;
+  width: 100%;
+}
+
+/* Quando JavaScript aggiunge la classe "menu--aperto", il menu compare */
+.menu--aperto {
+  display: block;
+}
+
+.menu__lista {
+  list-style: none;   /* toglie i pallini dell'elenco */
+  margin: 0;
+  padding: 0 0 var(--spazio-medio);
+}
+
+.menu__lista a {
+  display: block;
+  padding: var(--spazio-piccolo) 0;
+  color: var(--colore-testo);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.menu__lista a:hover {
+  color: var(--colore-accento);
+}
+
+/* Voce del menu ATTIVA (la sezione che si sta guardando).
+   app.js mette l'attributo aria-current="page" sul link giusto:
+   lo stesso attributo serve sia ai lettori di schermo ("questa è la
+   pagina attuale") sia al CSS per evidenziarla.
+   Le parentesi quadre [ ] selezionano gli elementi con quell'attributo */
+.menu__lista a[aria-current="page"] {
+  color: var(--colore-accento);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;   /* sottolineatura spessa, come un evidenziatore */
+  text-underline-offset: 6px;       /* un po' staccata dal testo */
+}
+
+/* =========================================================
+   SEZIONI
+   ========================================================= */
+.sezione {
+  padding: var(--spazio-sezione) 0;
+  border-bottom: 1px solid var(--colore-bordo);
+}
+
+/* SEZIONI COME SCHEDE
+   Queste due regole valgono solo se il tag <html> ha la classe "js",
+   che viene aggiunta da JavaScript (vedi <head> di index.html).
+   Se JavaScript non funziona, la classe non c'è, queste regole
+   non si applicano e tutte le sezioni restano visibili. */
+
+/* Con JavaScript attivo: tutte le sezioni nascoste... */
+.js .sezione {
+  display: none;
+  border-bottom: none;   /* la linea di separazione non serve, si vede una sola sezione */
+}
+
+/* ...tranne quella con la classe "sezione--attiva", messa da app.js */
+.js .sezione--attiva {
+  display: block;
+}
+
+/* Il titolo riceve il focus quando cambio sezione (vedi app.js):
+   non serve il contorno, perché non è un elemento cliccabile */
+.sezione__titolo:focus {
+  outline: none;
+}
+
+/* Titolo di sezione con una piccola linea verde sotto, come
+   una sottolineatura fatta a mano su un quaderno */
+.sezione__titolo {
+  font-size: 1.75rem;
+  margin: 0 0 var(--spazio-grande);
+  padding-bottom: var(--spazio-piccolo);
+  border-bottom: 3px solid var(--colore-accento);
+  display: inline-block;   /* così la linea è lunga quanto il titolo, non tutta la pagina */
+}
+
+/* Testo provvisorio: in corsivo e grigio, così si vede subito
+   che è da sostituire. Da togliere prima della versione finale */
+.testo-provvisorio {
+  font-style: italic;
+  color: var(--colore-testo-secondario);
+}
+
+/* =========================================================
+   PULSANTE (es. "Scarica il curriculum")
+   ========================================================= */
+.pulsante {
+  display: inline-block;
+  margin-top: var(--spazio-medio);
+  padding: 0.75rem 1.25rem;
+  background-color: var(--colore-accento);
+  color: #FFFFFF;             /* bianco sul verde: contrasto buono */
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--raggio-bordi);
+}
+
+.pulsante:hover {
+  background-color: var(--colore-accento-scuro);
+}
+
+/* =========================================================
+   SCHEDE DELLE ATTIVITÀ (create da JavaScript)
+   ========================================================= */
+
+/* CSS Grid: dispone le schede in una griglia.
+   Su telefono c'è una sola colonna (vedi @media in fondo per i computer) */
+.schede {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spazio-grande);
+}
+
+/* Ogni scheda: bianca, con il bordo sinistro verde come un segnalibro */
+.scheda {
+  background-color: var(--colore-superficie);
+  border: 1px solid var(--colore-bordo);
+  border-left: 5px solid var(--colore-accento);
+  border-radius: var(--raggio-bordi);
+  padding: var(--spazio-grande) var(--spazio-medio);
+}
+
+.scheda__titolo {
+  font-size: 1.3rem;
+  margin: 0 0 var(--spazio-piccolo);
+}
+
+.scheda__periodo {
+  margin: 0 0 var(--spazio-medio);
+  color: var(--colore-testo-secondario);
+  font-size: 0.95rem;
+}
+
+/* Piccoli titoletti dentro la scheda ("Cosa dovevo fare", ecc.) */
+.scheda__etichetta {
+  font-size: 1rem;
+  margin: var(--spazio-medio) 0 0.25rem;
+  color: var(--colore-accento);
+}
+
+.scheda__testo {
+  margin: 0;
+}
+
+.scheda__foto {
+  margin-top: var(--spazio-medio);
+  border-radius: var(--raggio-bordi);
+}
+
+/* Messaggio mostrato se data/catalogo.json non si carica */
+.messaggio-errore {
+  color: var(--colore-errore);
+  font-weight: 600;
+  border: 2px solid var(--colore-errore);
+  border-radius: var(--raggio-bordi);
+  padding: var(--spazio-medio);
+  background-color: var(--colore-superficie);
+}
+
+/* =========================================================
+   PIÈ DI PAGINA
+   ========================================================= */
+.pie {
+  padding: var(--spazio-grande) 0;
+  color: var(--colore-testo-secondario);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* =========================================================
+   SCHERMI LARGHI (da 768px in su: tablet e computer)
+   @media applica queste regole solo se lo schermo è
+   largo almeno 768 pixel
+   ========================================================= */
+@media (min-width: 768px) {
+  /* Il pulsante "Menu" non serve più: il menu si vede sempre */
+  .menu-pulsante {
+    display: none;
+  }
+
+  /* Il menu torna visibile e sta sulla stessa riga del nome */
+  .menu {
+    display: block;
+    width: auto;
+  }
+
+  /* Le voci del menu una accanto all'altra */
+  .menu__lista {
+    display: flex;
+    gap: var(--spazio-grande);
+    padding: 0;
+  }
+
+  .sezione__titolo {
+    font-size: 2rem;
+  }
+
+  /* Due schede per riga */
+  .schede {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* I messaggi (provvisorio o di errore) occupano tutta la riga,
+     dalla prima all'ultima colonna, invece di mezza */
+  .schede > .testo-provvisorio,
+  .schede > .messaggio-errore {
+    grid-column: 1 / -1;
+  }
+
+  .scheda {
+    padding: var(--spazio-grande);
+  }
+}

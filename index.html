@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- lang="it" dice al browser (e ai lettori di schermo) che la pagina è in italiano -->
+<html lang="it">
+<head>
+  <!-- Codifica dei caratteri: serve per mostrare bene le lettere accentate (à, è, ù...) -->
+  <meta charset="UTF-8">
+  <!-- Fa adattare la pagina alla larghezza dello schermo: senza questa riga
+       il telefono mostrerebbe il sito "rimpicciolito" come su un computer -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio di Federico Mancini per l'esame di Stato: percorso scolastico, Formazione Scuola Lavoro e attività svolte.">
+  <title>Federico Mancini – Portfolio PCTO</title>
+
+  <!-- Font da Google Fonts: Space Grotesk per i titoli e Source Sans 3 per i testi.
+       "preconnect" fa aprire prima la connessione ai server dei font, così si caricano più in fretta -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+
+  <!-- I miei fogli di stile. Percorsi RELATIVI (senza "/" all'inizio):
+       così funzionano anche su GitHub Pages, dove il sito sta in /pcto-federico-mancini/.
+       variables.css va caricato per primo perché layout.css usa le sue variabili -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+
+  <!-- Piccolo script che parte subito, prima che la pagina venga disegnata.
+       Aggiunge la classe "js" al tag <html>: il CSS nasconde le sezioni non attive
+       SOLO se questa classe c'è. Così, se JavaScript è disattivato o non funziona,
+       la classe non viene aggiunta e tutte le sezioni restano visibili.
+       Lo metto qui (e non in app.js, caricato alla fine) per evitare che
+       per un attimo si vedano tutte le sezioni e poi spariscano. -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- ===================== INTESTAZIONE E MENU =====================
+       <header> contiene il nome e il menu di navigazione, che resta fisso in alto -->
+  <header class="intestazione">
+    <div class="contenitore intestazione__riga">
+      <!-- Il nome è anche un link che riporta all'inizio della pagina -->
+      <a class="intestazione__nome" href="#chi-sono">Federico Mancini</a>
+
+      <!-- Pulsante del menu, visibile solo su telefono (lo nasconde il CSS su schermi larghi).
+           aria-expanded dice ai lettori di schermo se il menu è aperto (true) o chiuso (false);
+           aria-controls indica quale elemento apre/chiude -->
+      <button class="menu-pulsante" type="button" aria-expanded="false" aria-controls="menu-principale">
+        Menu
+      </button>
+
+      <!-- <nav> = zona di navigazione. Ogni link porta a una sezione tramite il suo id (#...).
+           Il link aggiunge "#..." all'indirizzo della pagina: app.js legge questa parte
+           e mostra solo la sezione corrispondente (come una scheda).
+           Sulla voce attiva app.js mette aria-current="page", che il CSS evidenzia -->
+
+      <nav id="menu-principale" class="menu" aria-label="Menu principale">
+        <ul class="menu__lista">
+          <li><a href="#chi-sono">Chi sono</a></li>
+          <li><a href="#stage">Stage in azienda</a></li>
+          <li><a href="#attivita-scuola">Attività con la scuola</a></li>
+          <li><a href="#attivita-personali">Attività personali</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- <main> contiene il contenuto principale della pagina, diviso in sezioni.
+       Ogni <section> è una "scheda": con JavaScript attivo se ne vede una alla volta.
+       tabindex="-1" sui titoli permette a JavaScript di spostarci il "focus"
+       (il punto in cui si trova chi naviga con tastiera o lettore di schermo)
+       quando si cambia sezione, senza aggiungerli all'ordine del tasto Tab -->
+
+  <main>
+
+    <!-- ===================== SEZIONE 1: CHI SONO ===================== -->
+    <section id="chi-sono" class="sezione">
+      <div class="contenitore">
+        <h1 class="sezione__titolo" tabindex="-1">Chi sono</h1>
+
+        <!-- TESTO PROVVISORIO: da sostituire con il testo vero di Federico -->
+        <p class="testo-provvisorio">Sezione in preparazione.</p>
+
+        <!-- Pulsante per scaricare il curriculum.
+             L'attributo "download" dice al browser di scaricare il file invece di aprirlo.
+             ATTENZIONE: il file src/curriculum-federico-mancini.pdf va ancora aggiunto -->
+        <a class="pulsante" href="src/curriculum-federico-mancini.pdf" download>Scarica il curriculum</a>
+      </div>
+    </section>
+
+    <!-- ===================== SEZIONE 2: STAGE IN AZIENDA ===================== -->
+    <section id="stage" class="sezione">
+      <div class="contenitore">
+        <h2 class="sezione__titolo" tabindex="-1">La mia esperienza di Formazione Scuola Lavoro</h2>
+
+        <!-- TESTO PROVVISORIO: da sostituire con il testo vero di Federico -->
+        <p class="testo-provvisorio">Sezione in preparazione.</p>
+      </div>
+    </section>
+
+    <!-- ===================== SEZIONE 3: ATTIVITÀ CON LA SCUOLA =====================
+         Le schede di questa sezione NON sono scritte qui: le crea src/app.js
+         leggendo i dati da data/catalogo.json -->
+    <section id="attivita-scuola" class="sezione">
+      <div class="contenitore">
+        <h2 class="sezione__titolo" tabindex="-1">Attività extrascolastiche con la scuola</h2>
+
+        <!-- Qui JavaScript inserisce le schede. Il testo dentro resta visibile
+             finché nel JSON non ci sono attività.
+             TESTO PROVVISORIO: da togliere prima della versione finale -->
+        <div id="lista-attivita-scuola" class="schede">
+          <p class="testo-provvisorio">Sezione in preparazione.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEZIONE 4: ATTIVITÀ PERSONALI =====================
+         Anche queste schede le crea src/app.js da data/catalogo.json -->
+    <section id="attivita-personali" class="sezione">
+      <div class="contenitore">
+        <h2 class="sezione__titolo" tabindex="-1">Le mie attività personali</h2>
+
+        <!-- TESTO PROVVISORIO: da togliere prima della versione finale -->
+        <div id="lista-attivita-personali" class="schede">
+          <p class="testo-provvisorio">Sezione in preparazione.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIÈ DI PAGINA ===================== -->
+  <footer class="pie">
+    <div class="contenitore">
+      <p>Sito realizzato da Federico Mancini per l'esame di Stato.</p>
+    </div>
+  </footer>
+
+  <!-- Script caricato alla fine del body: così quando parte, tutti gli elementi
+       della pagina esistono già e JavaScript li può trovare -->
+  <script src="src/app.js"></script>
+</body>
+</html>

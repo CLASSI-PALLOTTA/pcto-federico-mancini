@@ -1,0 +1,38 @@
+/* =========================================================
+   VARIABILI DELLO STILE (direzione grafica "Quaderno tecnico")
+   ---------------------------------------------------------
+   Le variabili CSS (quelle che iniziano con --) sono come
+   delle "etichette" per i valori: le scrivo una volta qui e
+   le riuso in layout.css con var(--nome).
+   Se voglio cambiare un colore, lo cambio solo qui.
+   :root è l'elemento principale della pagina, quindi queste
+   variabili valgono ovunque.
+   ========================================================= */
+:root {
+  /* --- Colori --- */
+  --colore-sfondo: #F7F5F0;        /* color carta, per lo sfondo della pagina */
+  --colore-superficie: #FFFFFF;    /* bianco, per le schede */
+  --colore-testo: #1E2A32;         /* blu-grigio molto scuro, per i testi */
+  --colore-testo-secondario: #4A5862; /* grigio più chiaro, per date e note */
+  --colore-accento: #0B6E4F;       /* verde bosco: link, bordi, pulsanti */
+  --colore-accento-scuro: #08513A; /* verde più scuro, quando passo sopra col mouse */
+  --colore-bordo: #DDD8CC;         /* linee sottili di separazione */
+  --colore-errore: #9B1C1C;        /* rosso scuro per i messaggi di errore */
+
+  /* Ho controllato il contrasto: testo scuro su sfondo carta e verde su carta
+     superano il livello minimo consigliato (4,5:1), quindi si leggono bene */
+
+  /* --- Font ---
+     Se Google Fonts non si carica, il browser usa i font dopo la virgola */
+  --font-titoli: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --font-testo: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+
+  /* --- Dimensioni e spazi --- */
+  --larghezza-massima: 960px;   /* il contenuto non diventa più largo di così */
+  --spazio-piccolo: 0.5rem;     /* rem = multiplo della dimensione del testo di base (16px) */
+  --spazio-medio: 1rem;
+  --spazio-grande: 2rem;
+  --spazio-sezione: 4rem;       /* spazio sopra e sotto ogni sezione */
+  --raggio-bordi: 6px;          /* quanto sono arrotondati gli angoli */
+  --altezza-menu: 4rem;         /* altezza della barra in alto */
+}

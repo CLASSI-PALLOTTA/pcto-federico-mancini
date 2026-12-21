@@ -1,0 +1,274 @@
+/* =========================================================
+   app.js – la parte "interattiva" del sito.
+   Fa tre cose:
+   1. apre e chiude il menu su telefono;
+   2. mostra una sezione alla volta, come delle schede;
+   3. legge le attività da data/catalogo.json e crea le schede.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. MENU SU TELEFONO
+   --------------------------------------------------------- */
+
+// Cerco nella pagina il pulsante "Menu" e il menu stesso.
+// querySelector restituisce il primo elemento che corrisponde al selettore CSS.
+const pulsanteMenu = document.querySelector(".menu-pulsante");
+const menu = document.querySelector("#menu-principale");
+
+// addEventListener "ascolta" un evento: quando si clicca il pulsante,
+// esegue la funzione scritta dentro.
+pulsanteMenu.addEventListener("click", function () {
+  // classList.toggle aggiunge la classe se manca e la toglie se c'è.
+  // Restituisce true se ora la classe c'è (cioè il menu è aperto).
+  const aperto = menu.classList.toggle("menu--aperto");
+
+  // Aggiorno aria-expanded per i lettori di schermo (usati da chi non vede).
+  pulsanteMenu.setAttribute("aria-expanded", aperto);
+});
+
+// Quando clicco una voce del menu, il menu si richiude da solo
+// (altrimenti su telefono resterebbe aperto sopra la sezione).
+menu.addEventListener("click", function (evento) {
+  // evento.target è l'elemento cliccato: controllo che sia un link (<a>)
+  if (evento.target.tagName === "A") {
+    menu.classList.remove("menu--aperto");
+    pulsanteMenu.setAttribute("aria-expanded", "false");
+  }
+});
+
+
+/* ---------------------------------------------------------
+   2. UNA SEZIONE ALLA VOLTA (navigazione a schede)
+
+   Come funziona:
+   - quando clicco una voce del menu, l'indirizzo della pagina
+     cambia, per esempio da .../index.html a .../index.html#stage.
+     La parte "#stage" si chiama "hash" (o ancora);
+   - il browser, quando l'hash cambia, lancia l'evento "hashchange";
+   - io ascolto quell'evento, leggo l'hash e mostro solo la
+     sezione con quell'id, nascondendo le altre.
+   Siccome ogni sezione ha il suo indirizzo, funzionano anche il
+   tasto "indietro" del browser e i link diretti (es. chi apre
+   .../#stage vede subito lo stage).
+   La pagina resta una sola: index.html.
+   --------------------------------------------------------- */
+
+// Sezione da mostrare se l'indirizzo non ha un hash (o ne ha uno sbagliato).
+const SEZIONE_INIZIALE = "chi-sono";
+
+// querySelectorAll restituisce TUTTI gli elementi che corrispondono:
+// tutte le sezioni e tutti i link del menu.
+const sezioni = document.querySelectorAll(".sezione");
+const linkMenu = document.querySelectorAll(".menu__lista a");
+
+// Mostra la sezione con l'id indicato e nasconde le altre.
+// "spostaFocus" dice se portare il focus sul titolo (vedi sotto).
+function mostraSezione(id, spostaFocus) {
+  // Cerco la sezione con quell'id. Se non esiste (es. hash scritto male),
+  // uso la sezione iniziale, così la pagina non resta mai vuota.
+  let sezioneDaMostrare = document.getElementById(id);
+  if (!sezioneDaMostrare || !sezioneDaMostrare.classList.contains("sezione")) {
+    sezioneDaMostrare = document.getElementById(SEZIONE_INIZIALE);
+  }
+
+  // Per ogni sezione: aggiungo la classe "sezione--attiva" solo a quella
+  // da mostrare e la tolgo alle altre. È il CSS che poi le nasconde.
+  // Il secondo valore di toggle (true/false) dice se la classe deve esserci o no.
+  sezioni.forEach(function (sezione) {
+    sezione.classList.toggle("sezione--attiva", sezione === sezioneDaMostrare);
+  });
+
+  // Evidenzio la voce del menu giusta: confronto l'href del link
+  // (es. "#stage") con l'id della sezione mostrata.
+  linkMenu.forEach(function (link) {
+    if (link.getAttribute("href") === "#" + sezioneDaMostrare.id) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  // Riporto la pagina in cima: la sezione nuova deve partire dall'inizio.
+  window.scrollTo(0, 0);
+
+  // Quando si cambia sezione sposto il focus sul titolo: così chi usa la
+  // tastiera o un lettore di schermo "si ritrova" nella sezione nuova.
+  // All'apertura del sito non lo faccio, per non disturbare.
+  if (spostaFocus) {
+    const titolo = sezioneDaMostrare.querySelector(".sezione__titolo");
+    titolo.focus({ preventScroll: true });
+  }
+}
+
+// Legge l'hash dall'indirizzo e toglie il "#" iniziale con slice(1):
+// "#stage" diventa "stage".
+function sezioneDallIndirizzo() {
+  return window.location.hash.slice(1);
+}
+
+// Ogni volta che l'hash cambia (clic sul menu, tasto indietro/avanti),
+// mostro la sezione corrispondente.
+window.addEventListener("hashchange", function () {
+  mostraSezione(sezioneDallIndirizzo(), true);
+});
+
+// All'apertura del sito: se l'indirizzo ha già un hash (link diretto)
+// mostro quella sezione, altrimenti "Chi sono".
+mostraSezione(sezioneDallIndirizzo() || SEZIONE_INIZIALE, false);
+
+
+/* ---------------------------------------------------------
+   3. SCHEDE DELLE ATTIVITÀ DA data/catalogo.json
+
+   Il file JSON contiene due elenchi: "attivitaScuola" e
+   "attivitaPersonali". Ogni attività è un oggetto con questi
+   campi (tutti facoltativi tranne "titolo"):
+     "titolo"          nome dell'attività
+     "periodo"         quando l'ho fatta
+     "descrizione"     testo libero
+     "cosaDovevoFare"  il compito che avevo
+     "cosaHoAppreso"   cosa ho imparato
+     "impressioni"     cosa ne penso
+     "foto"            percorso della foto, es. "src/olimpiadi.jpg"
+     "fotoAlt"         descrizione della foto (testo alternativo)
+   --------------------------------------------------------- */
+
+// Crea UNA scheda (un elemento <article>) a partire da un'attività del JSON.
+function creaScheda(attivita) {
+  // document.createElement crea un nuovo elemento HTML, per ora "in memoria".
+  const scheda = document.createElement("article");
+  scheda.className = "scheda";
+
+  // Titolo della scheda
+  const titolo = document.createElement("h3");
+  titolo.className = "scheda__titolo";
+  // Uso textContent (e non innerHTML): il testo viene inserito come semplice
+  // testo, quindi eventuali simboli come < > non diventano codice HTML.
+  titolo.textContent = attivita.titolo;
+  scheda.appendChild(titolo); // appendChild mette l'elemento dentro la scheda
+
+  // Il periodo lo aggiungo solo se nel JSON c'è
+  if (attivita.periodo) {
+    const periodo = document.createElement("p");
+    periodo.className = "scheda__periodo";
+    periodo.textContent = attivita.periodo;
+    scheda.appendChild(periodo);
+  }
+
+  // Elenco delle parti di testo possibili: per ognuna, il nome del campo
+  // nel JSON e il titoletto da mostrare (null = nessun titoletto).
+  const parti = [
+    { campo: "descrizione", etichetta: null },
+    { campo: "cosaDovevoFare", etichetta: "Cosa dovevo fare" },
+    { campo: "cosaHoAppreso", etichetta: "Cosa ho appreso" },
+    { campo: "impressioni", etichetta: "Le mie impressioni" }
+  ];
+
+  // forEach ripete le istruzioni per ogni elemento dell'elenco "parti".
+  parti.forEach(function (parte) {
+    // attivita[parte.campo] legge il campo con quel nome (es. attivita["impressioni"]).
+    // Se nel JSON manca, salto questa parte.
+    const testo = attivita[parte.campo];
+    if (!testo) {
+      return;
+    }
+
+    if (parte.etichetta) {
+      const etichetta = document.createElement("h4");
+      etichetta.className = "scheda__etichetta";
+      etichetta.textContent = parte.etichetta;
+      scheda.appendChild(etichetta);
+    }
+
+    const paragrafo = document.createElement("p");
+    paragrafo.className = "scheda__testo";
+    paragrafo.textContent = testo;
+    scheda.appendChild(paragrafo);
+  });
+
+  // Foto, solo se presente. "alt" è il testo alternativo: lo leggono i
+  // lettori di schermo e compare se l'immagine non si carica.
+  if (attivita.foto) {
+    const foto = document.createElement("img");
+    foto.className = "scheda__foto";
+    foto.src = attivita.foto;
+    foto.alt = attivita.fotoAlt || "";
+    foto.loading = "lazy"; // la foto si carica solo quando ci si avvicina scorrendo
+    scheda.appendChild(foto);
+  }
+
+  return scheda;
+}
+
+// Mette nella pagina tutte le schede di un elenco, dentro il contenitore indicato.
+function mostraSchede(elenco, contenitore) {
+  // Se l'elenco è vuoto (o manca), lascio il testo provvisorio scritto nell'HTML.
+  if (!elenco || elenco.length === 0) {
+    return;
+  }
+
+  // Svuoto il contenitore (tolgo il testo provvisorio)...
+  contenitore.innerHTML = "";
+
+  // ...e aggiungo una scheda per ogni attività.
+  elenco.forEach(function (attivita) {
+    contenitore.appendChild(creaScheda(attivita));
+  });
+}
+
+// Mostra un messaggio di errore al posto delle schede, così la sezione
+// non resta vuota e chi visita il sito capisce cosa è successo.
+function mostraErrore(contenitore) {
+  contenitore.innerHTML = "";
+  const messaggio = document.createElement("p");
+  messaggio.className = "messaggio-errore";
+  // role="alert" fa leggere subito il messaggio ai lettori di schermo
+  messaggio.setAttribute("role", "alert");
+  messaggio.textContent = "Non è stato possibile caricare le attività. Prova a ricaricare la pagina.";
+  contenitore.appendChild(messaggio);
+}
+
+// Funzione principale: scarica il file JSON e crea le schede.
+// "async" vuol dire che dentro posso usare "await", cioè aspettare
+// che un'operazione lenta (come scaricare un file) finisca, senza bloccare la pagina.
+async function caricaCatalogo() {
+  const contenitoreScuola = document.querySelector("#lista-attivita-scuola");
+  const contenitorePersonali = document.querySelector("#lista-attivita-personali");
+
+  // try/catch: provo a eseguire il codice dentro "try"; se qualcosa va storto
+  // in qualunque punto, il programma salta subito al blocco "catch"
+  // invece di fermarsi lasciando la pagina vuota.
+  try {
+    // 1) fetch chiede al server il file. Il percorso è RELATIVO (senza "/" iniziale)
+    //    così funziona anche su GitHub Pages.
+    const risposta = await fetch("data/catalogo.json");
+
+    // 2) fetch NON dà errore se il file non esiste (errore 404): risponde lo stesso.
+    //    Per questo controllo "ok", che è true solo se la risposta è andata bene.
+    //    Se non è ok, con "throw" creo io un errore e salto al catch.
+    if (!risposta.ok) {
+      throw new Error("Risposta del server non valida: " + risposta.status);
+    }
+
+    // 3) Trasformo il testo del file in un oggetto JavaScript.
+    //    Se il JSON è scritto male (es. manca una virgola), qui nasce un errore
+    //    e si salta al catch.
+    const catalogo = await risposta.json();
+
+    // 4) Creo le schede per le due sezioni.
+    mostraSchede(catalogo.attivitaScuola, contenitoreScuola);
+    mostraSchede(catalogo.attivitaPersonali, contenitorePersonali);
+  } catch (errore) {
+    // 5) Qualcosa è andato storto: scrivo l'errore nella console del browser
+    //    (utile a me per capire il problema, si apre con F12)...
+    console.error("Errore nel caricamento di data/catalogo.json:", errore);
+
+    // ...e mostro un messaggio nella pagina, nelle due sezioni.
+    mostraErrore(contenitoreScuola);
+    mostraErrore(contenitorePersonali);
+  }
+}
+
+// Avvio il caricamento delle schede.
+caricaCatalogo();
