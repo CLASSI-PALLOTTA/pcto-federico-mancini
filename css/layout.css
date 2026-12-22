@@ -202,6 +202,32 @@ button:focus-visible {
   margin: 0 0 var(--spazio-medio);
 }
 
+/* Sottotitoli dentro un testo (es. "Dove e quando" nello stage) */
+.testo h3 {
+  font-size: 1.25rem;
+  margin: var(--spazio-grande) 0 var(--spazio-piccolo);
+  color: var(--colore-accento);
+}
+
+/* =========================================================
+   FOTO CON DIDASCALIA (<figure>)
+   ========================================================= */
+.foto {
+  margin: 0 0 var(--spazio-grande);
+}
+
+.foto img {
+  border-radius: var(--raggio-bordi);
+}
+
+/* Riga piccola con autore e licenza della foto, obbligatoria
+   per le foto con licenza CC BY-SA */
+.foto__crediti {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--colore-testo-secondario);
+}
+
 /* Testo provvisorio: in corsivo e grigio, così si vede subito
    che è da sostituire. Da togliere prima della versione finale */
 .testo-provvisorio {
@@ -270,9 +296,9 @@ button:focus-visible {
   margin: 0;
 }
 
+/* Foto dentro una scheda: sta in fondo, con un po' di spazio sopra */
 .scheda__foto {
-  margin-top: var(--spazio-medio);
-  border-radius: var(--raggio-bordi);
+  margin: var(--spazio-medio) 0 0;
 }
 
 /* Messaggio mostrato se data/catalogo.json non si carica */
