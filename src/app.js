@@ -108,6 +108,16 @@ function sezioneDallIndirizzo() {
   return window.location.hash.slice(1);
 }
 
+// Link "Torna su" nel piè di pagina.
+// Senza JavaScript il link porta da solo all'intestazione (href="#inizio").
+// Con JavaScript, però, cambiare l'hash farebbe cambiare sezione: per questo
+// blocco il comportamento normale con preventDefault() e scorro in cima.
+// behavior: "smooth" fa scorrere la pagina in modo morbido.
+document.querySelector(".torna-su").addEventListener("click", function (evento) {
+  evento.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 // Ogni volta che l'hash cambia (clic sul menu, tasto indietro/avanti),
 // mostro la sezione corrispondente.
 window.addEventListener("hashchange", function () {
@@ -122,13 +132,16 @@ mostraSezione(sezioneDallIndirizzo() || SEZIONE_INIZIALE, false);
 /* ---------------------------------------------------------
    3. SCHEDE DELLE ATTIVITÀ DA data/catalogo.json
 
-   Il file JSON contiene l'elenco "attivitaPersonali".
-   Ogni attività è un oggetto con questi
+   Il file JSON contiene due elenchi: "progettiScolastici" e
+   "attivitaPersonali". Ogni elemento è un oggetto con questi
    campi (tutti facoltativi tranne "titolo"):
      "titolo"          nome dell'attività
      "etichette"       elenco di parole chiave, es. ["HTML", "CSS"]
      "periodo"         quando l'ho fatta
+     "stato"           a che punto è un progetto, es. "Non concluso"
      "descrizione"     testo libero
+     "funzioni"        elenco delle funzioni principali di un programma
+     "dettagliTecnici" come è fatto il programma
      "cosaDovevoFare"  il compito che avevo
      "cosaHoAppreso"   cosa ho imparato
      "impressioni"     cosa ne penso
@@ -179,10 +192,21 @@ function creaScheda(attivita) {
     scheda.appendChild(elenco);
   }
 
+  // Stato del progetto (es. "Non concluso"), solo se presente:
+  // un riquadro evidenziato, così si nota subito
+  if (attivita.stato) {
+    const stato = document.createElement("p");
+    stato.className = "scheda__stato";
+    stato.textContent = attivita.stato;
+    scheda.appendChild(stato);
+  }
+
   // Elenco delle parti di testo possibili: per ognuna, il nome del campo
   // nel JSON e il titoletto da mostrare (null = nessun titoletto).
   const parti = [
     { campo: "descrizione", etichetta: null },
+    { campo: "funzioni", etichetta: "Funzioni principali" },
+    { campo: "dettagliTecnici", etichetta: "Dettagli tecnici" },
     { campo: "cosaDovevoFare", etichetta: "Cosa dovevo fare" },
     { campo: "cosaHoAppreso", etichetta: "Cosa ho appreso" },
     { campo: "impressioni", etichetta: "Le mie impressioni" }
@@ -197,17 +221,44 @@ function creaScheda(attivita) {
       return;
     }
 
-    if (parte.etichetta) {
-      const etichetta = document.createElement("h4");
-      etichetta.className = "scheda__etichetta";
-      etichetta.textContent = parte.etichetta;
-      scheda.appendChild(etichetta);
+    // Il contenuto può essere un testo oppure un elenco (array, es. "funzioni").
+    // Array.isArray controlla se è un elenco: in quel caso creo un elenco
+    // puntato <ul> con un <li> per ogni voce, altrimenti un paragrafo <p>.
+    let paragrafo;
+    if (Array.isArray(testo)) {
+      paragrafo = document.createElement("ul");
+      paragrafo.className = "scheda__elenco";
+      testo.forEach(function (voce) {
+        const riga = document.createElement("li");
+        riga.textContent = voce;
+        paragrafo.appendChild(riga);
+      });
+    } else {
+      paragrafo = document.createElement("p");
+      paragrafo.className = "scheda__testo";
+      paragrafo.textContent = testo;
     }
 
-    const paragrafo = document.createElement("p");
-    paragrafo.className = "scheda__testo";
-    paragrafo.textContent = testo;
-    scheda.appendChild(paragrafo);
+    // La descrizione (senza titoletto) si vede sempre.
+    if (!parte.etichetta) {
+      scheda.appendChild(paragrafo);
+      return;
+    }
+
+    // Le parti con un titoletto diventano "richiudibili":
+    // <details> è un tag HTML che nasconde il suo contenuto;
+    // <summary> è la riga sempre visibile: cliccandola il contenuto si apre
+    // o si chiude. Funziona da solo, senza bisogno di altro JavaScript.
+    const dettagli = document.createElement("details");
+    dettagli.className = "scheda__dettagli";
+
+    const riassunto = document.createElement("summary");
+    riassunto.className = "scheda__etichetta";
+    riassunto.textContent = parte.etichetta;
+
+    dettagli.appendChild(riassunto);
+    dettagli.appendChild(paragrafo);
+    scheda.appendChild(dettagli);
   });
 
   // Foto, solo se presente. "alt" è il testo alternativo: lo leggono i
@@ -301,6 +352,7 @@ function mostraErrore(contenitore) {
 // "async" vuol dire che dentro posso usare "await", cioè aspettare
 // che un'operazione lenta (come scaricare un file) finisca, senza bloccare la pagina.
 async function caricaCatalogo() {
+  const contenitoreScolastici = document.querySelector("#lista-progetti-scolastici");
   const contenitorePersonali = document.querySelector("#lista-attivita-personali");
 
   // try/catch: provo a eseguire il codice dentro "try"; se qualcosa va storto
@@ -327,14 +379,16 @@ async function caricaCatalogo() {
     //    e si salta al catch.
     const catalogo = await risposta.json();
 
-    // 4) Creo le schede delle attività personali.
+    // 4) Creo le schede: prima i progetti scolastici, poi le attività personali.
+    mostraSchede(catalogo.progettiScolastici, contenitoreScolastici);
     mostraSchede(catalogo.attivitaPersonali, contenitorePersonali);
   } catch (errore) {
     // 5) Qualcosa è andato storto: scrivo l'errore nella console del browser
     //    (utile a me per capire il problema, si apre con F12)...
     console.error("Errore nel caricamento di data/catalogo.json:", errore);
 
-    // ...e mostro un messaggio nella pagina.
+    // ...e mostro un messaggio in tutte e due le sezioni.
+    mostraErrore(contenitoreScolastici);
     mostraErrore(contenitorePersonali);
   }
 }

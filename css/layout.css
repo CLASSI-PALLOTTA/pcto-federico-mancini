@@ -374,6 +374,13 @@ button:focus-visible {
   margin-top: var(--spazio-medio);
 }
 
+/* Breve introduzione sotto il titolo di una sezione */
+.sezione__intro {
+  max-width: 70ch;
+  margin: 0 0 var(--spazio-grande);
+  color: var(--colore-testo-secondario);
+}
+
 /* Riquadri di collegamento alle sezioni: su telefono uno sotto l'altro */
 .collegamenti {
   display: grid;
@@ -474,10 +481,67 @@ button:focus-visible {
 }
 
 /* Piccoli titoletti dentro la scheda ("Cosa dovevo fare", ecc.) */
+/* Parti richiudibili della scheda (<details>): una linea sottile le separa */
+.scheda__dettagli {
+  margin-top: var(--spazio-medio);
+  border-top: 1px solid var(--colore-bordo);
+}
+
+/* La riga cliccabile (<summary>): titoletto verde con "+" a destra.
+   list-style: none toglie il triangolino che il browser mette da solo */
 .scheda__etichetta {
-  font-size: 1rem;
-  margin: var(--spazio-medio) 0 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  font-family: var(--font-titoli);
+  font-weight: 700;
   color: var(--colore-accento);
+  cursor: pointer;             /* la "manina" del mouse: si capisce che è cliccabile */
+  list-style: none;
+}
+
+/* Su Safari il triangolino si toglie così */
+.scheda__etichetta::-webkit-details-marker {
+  display: none;
+}
+
+/* ::after aggiunge un simbolo dopo il testo: "+" quando è chiuso... */
+.scheda__etichetta::after {
+  content: "+";
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* ...e "−" quando è aperto ([open] è l'attributo che il browser
+   mette su <details> quando lo apri) */
+.scheda__dettagli[open] .scheda__etichetta::after {
+  content: "−";
+}
+
+.scheda__dettagli .scheda__testo {
+  margin-bottom: var(--spazio-medio);
+}
+
+/* Elenco puntato delle funzioni di un programma */
+.scheda__elenco {
+  margin: 0 0 var(--spazio-medio);
+  padding-left: 1.2rem;
+}
+
+.scheda__elenco li {
+  margin-bottom: 0.35rem;
+}
+
+/* Stato del progetto (es. "Non concluso"): riquadro color sabbia
+   con il bordo sinistro scuro, per farlo notare senza sembrare un errore */
+.scheda__stato {
+  margin: 0 0 var(--spazio-medio);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  background-color: #F4EBD6;
+  border-left: 4px solid #8A6A1F;
+  border-radius: 6px;
 }
 
 .scheda__testo {
@@ -606,6 +670,18 @@ button:focus-visible {
   font-size: 1.1rem;
 }
 
+/* Secondo titolo del riquadro ("Competenze"): spazio e linea sopra
+   per separarlo dai dati di prima */
+.riquadro__titolo--spazio {
+  padding-top: var(--spazio-medio);
+  border-top: 1px solid var(--colore-bordo);
+}
+
+/* Le pillole delle competenze non devono avere il margine delle schede */
+.dati .etichette {
+  margin: 0.35rem 0 0;
+}
+
 /* Elenco dei dati: il nome (dt) piccolo e grigio, il valore (dd) sotto */
 .dati {
   margin: 0;
@@ -681,9 +757,9 @@ button:focus-visible {
     padding: 0;
   }
 
-  /* I tre riquadri della Home uno accanto all'altro */
+  /* I quattro riquadri della Home: due per riga (una griglia 2 × 2) */
   .collegamenti {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   /* Chi sono: testo a sinistra (prende lo spazio che resta, 1fr),

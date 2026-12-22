@@ -1,13 +1,50 @@
 {
+  "progettiScolastici": [
+    {
+      "titolo": "App per dieta e attività sportiva",
+      "periodo": "Progetto dell'anno di quarta · maggio 2026",
+      "etichette": ["C#", "Windows Forms", "Programmazione a oggetti", "JSON"],
+      "descrizione": "È un'applicazione desktop che ho realizzato in C# con Windows Forms insieme a due compagni di classe. Serve a tenere sotto controllo alimentazione e allenamento: dopo la registrazione, l'utente inserisce i propri dati e il programma calcola quante calorie dovrebbe assumere ogni giorno, aggiornando il conteggio in base ai pasti e alle attività sportive che registra.",
+      "funzioni": [
+        "Registrazione di un nuovo utente e login.",
+        "Inserimento dei dati personali (età, peso, altezza, sesso, obiettivo e stile di vita) e calcolo del fabbisogno calorico giornaliero.",
+        "Creazione di un pasto a partire dagli alimenti, indicando proteine, carboidrati, grassi e fibre: le calorie vengono calcolate in automatico.",
+        "Visualizzazione, ricerca ed eliminazione dei pasti salvati.",
+        "Registrazione delle attività sportive con tipo, durata e intensità, e calcolo delle calorie bruciate, che aggiornano il fabbisogno del giorno.",
+        "Salvataggio automatico di utenti, pasti e attività, che restano disponibili anche dopo la chiusura del programma."
+      ],
+      "dettagliTecnici": "Il programma è organizzato in classi: Utente, Alimento, Pasto, Attivita e GestoreDati. Le attività ad alta e a bassa intensità sono due classi figlie di Attivita (ereditarietà); quella ad alta intensità aggiunge la frequenza cardiaca. Le calorie di un alimento si ottengono moltiplicando per 4 i grammi di proteine e carboidrati e per 9 quelli di grassi. Il fabbisogno giornaliero parte dal metabolismo basale, calcolato con la formula di Harris-Benedict, che viene moltiplicato per un coefficiente legato allo stile di vita; in base all'obiettivo si tolgono o si aggiungono poi 300 calorie. Costruttori e proprietà controllano i valori inseriti e generano un'eccezione se non sono validi. I dati vengono salvati in file JSON con la libreria System.Text.Json.",
+      "link": "src/progetto-quarta-app-dieta.zip",
+      "linkTesto": "Scarica il codice sorgente (ZIP) ↓"
+    },
+    {
+      "titolo": "Tetris in C#",
+      "periodo": "Progetto dell'anno di terza · aprile – giugno 2025",
+      "etichette": ["C#", "Windows Forms", "Videogiochi"],
+      "stato": "Progetto non concluso: mancano la rotazione dei pezzi, la cancellazione delle righe complete e il punteggio.",
+      "descrizione": "È una versione del Tetris che ho realizzato in C# con Windows Forms insieme a un compagno di classe. Il gioco si apre con una schermata iniziale con un video di sfondo; premendo Start compare l'area di gioco, di 10 colonne e 20 righe, in cui i pezzi scendono uno alla volta.",
+      "funzioni": [
+        "Schermata iniziale con video di sfondo in loop e pulsante Start.",
+        "Sette pezzi di colori diversi, scelti in modo casuale.",
+        "Caduta automatica dei pezzi, gestita con un timer.",
+        "Spostamento a destra e a sinistra con le frecce della tastiera, senza uscire dai bordi.",
+        "Controllo delle collisioni: quando un pezzo arriva in fondo o tocca altri blocchi si ferma e ne compare uno nuovo.",
+        "Uscita dal gioco con il tasto Esc."
+      ],
+      "dettagliTecnici": "L'area di gioco è una matrice di 10 × 20 PictureBox, cioè caselle che possono mostrare un'immagine. Ogni pezzo è formato da quattro blocchi, di cui il programma memorizza le coordinate: per muoverlo si svuotano le caselle della vecchia posizione e si disegnano i blocchi in quella nuova. La proprietà Tag di ogni casella indica se è occupata, e serve per controllare le collisioni. La parte più difficile è stata proprio gestire il movimento dei blocchi e fare in modo che si incastrassero nella posizione giusta.",
+      "link": "src/progetto-terza-tetris.zip",
+      "linkTesto": "Scarica il codice sorgente (ZIP) ↓"
+    }
+  ],
   "attivitaPersonali": [
     {
       "titolo": "Vendemmia alla Fattoria San Lorenzo",
       "periodo": "Fine agosto – inizio settembre 2024",
       "etichette": ["Lavoro stagionale", "Agricoltura"],
-      "descrizione": "Nel 2024 ho partecipato alla vendemmia presso la Fattoria San Lorenzo, un'azienda agricola nella zona di Montecarotto. Si trattava di un lavoro retribuito ed è stato il mio primo vero lavoro. La vendemmia è il periodo in cui si raccoglie l'uva destinata alla produzione del vino ed è un momento molto importante dell'anno per chi produce vino, perché dalla raccolta dipende il vino che verrà fatto. Montecarotto fa parte dei Castelli di Jesi, un gruppo di piccoli paesi sulle colline intorno a Jesi, in provincia di Ancona. È la zona del Verdicchio dei Castelli di Jesi, un vino bianco DOC (Denominazione di Origine Controllata) tipico delle Marche. Lavoravo principalmente di mattina, a partire dalle 7:30, e in alcune occasioni il turno proseguiva anche nel pomeriggio. Iniziare presto è normale in questo lavoro, perché permette di raccogliere nelle ore più fresche della giornata. Le giornate sono state per lo più soleggiate, con qualche giorno di pioggia leggera.",
-      "cosaDovevoFare": "Il mio compito era raccogliere l'uva tra i filari, cioè le file ordinate di viti in cui è organizzata una vigna. Tagliavo i grappoli con le forbici, li mettevo nei secchi e con i secchi caricavo l'uva sul trattore, che poi la portava via dalla vigna. Lavoravamo in una squadra di circa dieci persone. Nei primi giorni i colleghi mi hanno spiegato come procedere, poi ho iniziato a lavorare in autonomia. Si tratta di un'attività piuttosto ripetitiva, perché per tutta la mattina si ripetono sempre gli stessi gesti.",
-      "cosaHoAppreso": "Questa esperienza mi ha fatto capire che cosa significa davvero la fatica fisica: non avendo mai lavorato prima, era qualcosa che non avevo mai provato. È stato anche il mio primo contatto con un lavoro vero, con orari da rispettare e una squadra di colleghi con cui lavorare ogni giorno.",
-      "impressioni": "L'ambiente di lavoro era piacevole e c'era occasione di parlare con i colleghi, anche se spostarsi continuamente su e giù per una vigna in collina è faticoso. La rifarei volentieri, perché è stata una bella esperienza che mi ha fatto conoscere un ambiente nuovo, molto diverso da quello della scuola.",
+      "descrizione": "Nel 2024 ho partecipato alla vendemmia alla Fattoria San Lorenzo, un'azienda agricola nella zona di Montecarotto. Era un impiego retribuito ed è stata la mia prima esperienza lavorativa. La vendemmia è il periodo in cui si raccoglie l'uva: per un'azienda agricola è un momento molto importante dell'anno, perché dalla qualità del raccolto dipende quella del vino. Montecarotto fa parte dei Castelli di Jesi, un gruppo di piccoli paesi sulle colline della provincia di Ancona, ed è la zona del Verdicchio, un bianco DOC (Denominazione di Origine Controllata) tipico delle Marche. Lavoravo soprattutto di mattina, a partire dalle 7:30, e in alcune occasioni anche nel pomeriggio. Cominciare presto è normale in questo settore, perché permette di raccogliere nelle ore più fresche. Le giornate sono state per lo più soleggiate, con qualche pioggia leggera.",
+      "cosaDovevoFare": "Il mio compito era raccogliere l'uva tra i filari, cioè le file ordinate di viti in cui è organizzata una vigna. Tagliavo i grappoli con le forbici, li mettevo nei secchi e poi li caricavo sul trattore, che portava via il raccolto. Facevo parte di una squadra di circa dieci persone: nei primi giorni i colleghi mi hanno spiegato come procedere, poi ho iniziato a muovermi in autonomia. È un'attività piuttosto monotona, perché per ore si fanno sempre gli stessi gesti.",
+      "cosaHoAppreso": "La vendemmia mi ha fatto capire che cosa significa davvero la fatica fisica, che prima non conoscevo. Mi ha anche insegnato che cosa vuol dire avere orari da rispettare e far parte di un gruppo con cui collaborare ogni giorno.",
+      "impressioni": "L'ambiente era piacevole e c'era occasione di chiacchierare con gli altri, anche se spostarsi continuamente su e giù per una vigna in collina è faticoso. La rifarei volentieri: mi ha fatto conoscere un mondo nuovo, molto diverso da quello della scuola.",
       "foto": "src/colline-montecarotto.jpg",
       "fotoAlt": "Le colline intorno a Montecarotto, con campi coltivati, vigne e case sparse sotto un cielo azzurro pieno di nuvole.",
       "fotoAutore": "Elio Sebastianelli",

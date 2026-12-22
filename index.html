@@ -34,7 +34,8 @@
 
   <!-- ===================== INTESTAZIONE E MENU =====================
        <header> contiene il nome e il menu di navigazione, che resta fisso in alto -->
-  <header class="intestazione">
+  <!-- id="inizio": è il punto dove porta il link "Torna su" del piè di pagina -->
+  <header class="intestazione" id="inizio">
     <div class="contenitore intestazione__riga">
       <!-- Il nome è anche un link che riporta alla Home.
            Il quadratino "FM" è un piccolo logo fatto solo con HTML e CSS:
@@ -61,6 +62,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#chi-sono">Chi sono</a></li>
           <li><a href="#stage">Stage in azienda</a></li>
+          <li><a href="#progetti-scolastici">Progetti scolastici</a></li>
           <li><a href="#attivita-personali">Attività personali</a></li>
         </ul>
       </nav>
@@ -77,7 +79,7 @@
 
     <!-- ===================== HOME =====================
          La prima sezione che si vede aprendo il sito: nome, una riga di
-         presentazione, due pulsanti e tre riquadri che portano alle altre sezioni -->
+         presentazione, due pulsanti e quattro riquadri che portano alle altre sezioni -->
     <section id="home" class="sezione sezione--home">
       <div class="contenitore">
         <!-- Parte alta ("hero"): la prima cosa che si vede -->
@@ -95,7 +97,7 @@
           </div>
         </div>
 
-        <!-- Tre riquadri di collegamento alle sezioni. Ogni riquadro è tutto un link -->
+        <!-- Quattro riquadri di collegamento alle sezioni. Ogni riquadro è tutto un link -->
         <div class="collegamenti">
           <a class="collegamento" href="#chi-sono">
             <span class="collegamento__titolo">Chi sono</span>
@@ -106,6 +108,11 @@
           <a class="collegamento" href="#stage">
             <span class="collegamento__titolo">Stage in azienda</span>
             <span class="collegamento__testo">La Formazione Scuola Lavoro al Comune di Montecarotto.</span>
+            <span class="collegamento__freccia" aria-hidden="true">→</span>
+          </a>
+          <a class="collegamento" href="#progetti-scolastici">
+            <span class="collegamento__titolo">Progetti scolastici</span>
+            <span class="collegamento__testo">Il Tetris di terza e l'app per dieta e allenamento di quarta.</span>
             <span class="collegamento__freccia" aria-hidden="true">→</span>
           </a>
           <a class="collegamento" href="#attivita-personali">
@@ -159,6 +166,35 @@
             <dd>Quinto</dd>
             <dt>Tempo libero</dt>
             <dd>Palestra e calcio con gli amici</dd>
+          </dl>
+
+          <!-- Competenze divise per argomento. Ogni gruppo ha un titoletto
+               e un elenco di "pillole" (stessa classe "etichette" delle schede) -->
+          <h3 class="riquadro__titolo riquadro__titolo--spazio">Competenze</h3>
+          <dl class="dati">
+            <dt>Programmazione</dt>
+            <dd>
+              <ul class="etichette">
+                <li>C#</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+            </dd>
+            <dt>Reti</dt>
+            <dd>
+              <ul class="etichette">
+                <li>Subnetting</li>
+                <li>VLSM</li>
+                <li>Supernetting</li>
+              </ul>
+            </dd>
+            <dt>Elettronica</dt>
+            <dd>
+              <ul class="etichette">
+                <li>Arduino</li>
+              </ul>
+            </dd>
           </dl>
 
           <!-- Pulsante per scaricare il curriculum.
@@ -238,7 +274,23 @@
       </div>
     </section>
 
-    <!-- ===================== SEZIONE 3: ATTIVITÀ PERSONALI =====================
+    <!-- ===================== SEZIONE 3: PROGETTI SCOLASTICI =====================
+         Come per le attività personali, le schede le crea src/app.js
+         leggendo l'elenco "progettiScolastici" da data/catalogo.json -->
+    <section id="progetti-scolastici" class="sezione">
+      <div class="contenitore">
+        <h2 class="sezione__titolo" tabindex="-1">I miei progetti scolastici</h2>
+
+        <!-- Breve introduzione alla sezione -->
+        <p class="sezione__intro">Sia in terza sia in quarta ho realizzato in gruppo il progetto dell'anno, un programma in C# con interfaccia grafica. Qui li presento entrambi, partendo dal più recente.</p>
+
+        <div id="lista-progetti-scolastici" class="schede">
+          <p class="avviso">Per vedere i progetti serve JavaScript attivo nel browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEZIONE 4: ATTIVITÀ PERSONALI =====================
          Le schede di questa sezione NON sono scritte qui: le crea src/app.js
          leggendo i dati da data/catalogo.json -->
     <section id="attivita-personali" class="sezione">
@@ -265,6 +317,8 @@
       <nav class="pie__link" aria-label="Link utili">
         <a href="src/curriculum-federico-mancini.pdf" download>Curriculum (PDF)</a>
         <a href="calcolatore-subnet.html">Calcolatore di subnet</a>
+        <!-- Riporta in cima alla pagina (all'intestazione con id="inizio") -->
+        <a class="torna-su" href="#inizio">Torna su ↑</a>
       </nav>
     </div>
   </footer>
