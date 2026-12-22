@@ -121,8 +121,8 @@ mostraSezione(sezioneDallIndirizzo() || SEZIONE_INIZIALE, false);
 /* ---------------------------------------------------------
    3. SCHEDE DELLE ATTIVITÀ DA data/catalogo.json
 
-   Il file JSON contiene due elenchi: "attivitaScuola" e
-   "attivitaPersonali". Ogni attività è un oggetto con questi
+   Il file JSON contiene l'elenco "attivitaPersonali".
+   Ogni attività è un oggetto con questi
    campi (tutti facoltativi tranne "titolo"):
      "titolo"          nome dell'attività
      "periodo"         quando l'ho fatta
@@ -253,13 +253,14 @@ function creaLink(testo, indirizzo) {
 
 // Mette nella pagina tutte le schede di un elenco, dentro il contenitore indicato.
 function mostraSchede(elenco, contenitore) {
-  // Se l'elenco è vuoto (o manca), lascio il testo provvisorio scritto nell'HTML.
+  // Svuoto il contenitore: tolgo il messaggio scritto nell'HTML,
+  // che serve solo quando JavaScript non funziona...
+  contenitore.innerHTML = "";
+
+  // Se l'elenco è vuoto (o manca), non c'è altro da fare.
   if (!elenco || elenco.length === 0) {
     return;
   }
-
-  // Svuoto il contenitore (tolgo il testo provvisorio)...
-  contenitore.innerHTML = "";
 
   // ...e aggiungo una scheda per ogni attività.
   elenco.forEach(function (attivita) {
@@ -283,7 +284,6 @@ function mostraErrore(contenitore) {
 // "async" vuol dire che dentro posso usare "await", cioè aspettare
 // che un'operazione lenta (come scaricare un file) finisca, senza bloccare la pagina.
 async function caricaCatalogo() {
-  const contenitoreScuola = document.querySelector("#lista-attivita-scuola");
   const contenitorePersonali = document.querySelector("#lista-attivita-personali");
 
   // try/catch: provo a eseguire il codice dentro "try"; se qualcosa va storto
@@ -310,16 +310,14 @@ async function caricaCatalogo() {
     //    e si salta al catch.
     const catalogo = await risposta.json();
 
-    // 4) Creo le schede per le due sezioni.
-    mostraSchede(catalogo.attivitaScuola, contenitoreScuola);
+    // 4) Creo le schede delle attività personali.
     mostraSchede(catalogo.attivitaPersonali, contenitorePersonali);
   } catch (errore) {
     // 5) Qualcosa è andato storto: scrivo l'errore nella console del browser
     //    (utile a me per capire il problema, si apre con F12)...
     console.error("Errore nel caricamento di data/catalogo.json:", errore);
 
-    // ...e mostro un messaggio nella pagina, nelle due sezioni.
-    mostraErrore(contenitoreScuola);
+    // ...e mostro un messaggio nella pagina.
     mostraErrore(contenitorePersonali);
   }
 }

@@ -228,9 +228,9 @@ button:focus-visible {
   color: var(--colore-testo-secondario);
 }
 
-/* Testo provvisorio: in corsivo e grigio, così si vede subito
-   che è da sostituire. Da togliere prima della versione finale */
-.testo-provvisorio {
+/* Avviso in corsivo e grigio (es. "serve JavaScript attivo"):
+   si distingue dal testo normale della pagina */
+.avviso {
   font-style: italic;
   color: var(--colore-testo-secondario);
 }
@@ -361,9 +361,9 @@ button:focus-visible {
     grid-template-columns: 1fr 1fr;
   }
 
-  /* I messaggi (provvisorio o di errore) occupano tutta la riga,
+  /* I messaggi (avviso o errore) occupano tutta la riga,
      dalla prima all'ultima colonna, invece di mezza */
-  .schede > .testo-provvisorio,
+  .schede > .avviso,
   .schede > .messaggio-errore {
     grid-column: 1 / -1;
   }
