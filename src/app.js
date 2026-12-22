@@ -283,7 +283,11 @@ async function caricaCatalogo() {
   try {
     // 1) fetch chiede al server il file. Il percorso è RELATIVO (senza "/" iniziale)
     //    così funziona anche su GitHub Pages.
-    const risposta = await fetch("data/catalogo.json");
+    //    { cache: "no-cache" } dice al browser di chiedere ogni volta al server se il
+    //    file è cambiato, invece di usare la copia vecchia che ha in memoria (cache).
+    //    Senza questa opzione, dopo aver modificato il JSON si poteva vedere ancora
+    //    la versione precedente.
+    const risposta = await fetch("data/catalogo.json", { cache: "no-cache" });
 
     // 2) fetch NON dà errore se il file non esiste (errore 404): risponde lo stesso.
     //    Per questo controllo "ok", che è true solo se la risposta è andata bene.
