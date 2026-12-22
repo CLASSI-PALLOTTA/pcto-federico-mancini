@@ -55,7 +55,7 @@ menu.addEventListener("click", function (evento) {
    --------------------------------------------------------- */
 
 // Sezione da mostrare se l'indirizzo non ha un hash (o ne ha uno sbagliato).
-const SEZIONE_INIZIALE = "chi-sono";
+const SEZIONE_INIZIALE = "home";
 
 // querySelectorAll restituisce TUTTI gli elementi che corrispondono:
 // tutte le sezioni e tutti i link del menu.
@@ -95,8 +95,9 @@ function mostraSezione(id, spostaFocus) {
   // Quando si cambia sezione sposto il focus sul titolo: così chi usa la
   // tastiera o un lettore di schermo "si ritrova" nella sezione nuova.
   // All'apertura del sito non lo faccio, per non disturbare.
+  // Il titolo è il primo h1 o h2 della sezione (nella Home è il mio nome).
   if (spostaFocus) {
-    const titolo = sezioneDaMostrare.querySelector(".sezione__titolo");
+    const titolo = sezioneDaMostrare.querySelector("h1, h2");
     titolo.focus({ preventScroll: true });
   }
 }
@@ -114,7 +115,7 @@ window.addEventListener("hashchange", function () {
 });
 
 // All'apertura del sito: se l'indirizzo ha già un hash (link diretto)
-// mostro quella sezione, altrimenti "Chi sono".
+// mostro quella sezione, altrimenti la Home.
 mostraSezione(sezioneDallIndirizzo() || SEZIONE_INIZIALE, false);
 
 
@@ -125,6 +126,7 @@ mostraSezione(sezioneDallIndirizzo() || SEZIONE_INIZIALE, false);
    Ogni attività è un oggetto con questi
    campi (tutti facoltativi tranne "titolo"):
      "titolo"          nome dell'attività
+     "etichette"       elenco di parole chiave, es. ["HTML", "CSS"]
      "periodo"         quando l'ho fatta
      "descrizione"     testo libero
      "cosaDovevoFare"  il compito che avevo
@@ -162,6 +164,19 @@ function creaScheda(attivita) {
     periodo.className = "scheda__periodo";
     periodo.textContent = attivita.periodo;
     scheda.appendChild(periodo);
+  }
+
+  // Etichette (es. "JavaScript", "Lavoro stagionale"), solo se nel JSON c'è "etichette".
+  // Le metto in un elenco <ul>: ogni etichetta è un <li>
+  if (attivita.etichette) {
+    const elenco = document.createElement("ul");
+    elenco.className = "etichette";
+    attivita.etichette.forEach(function (testoEtichetta) {
+      const voce = document.createElement("li");
+      voce.textContent = testoEtichetta;
+      elenco.appendChild(voce);
+    });
+    scheda.appendChild(elenco);
   }
 
   // Elenco delle parti di testo possibili: per ognuna, il nome del campo
@@ -213,7 +228,9 @@ function creaScheda(attivita) {
       figura.appendChild(creaCrediti(attivita));
     }
 
-    scheda.appendChild(figura);
+    // prepend mette la foto all'INIZIO della scheda (prima del titolo),
+    // così fa da "copertina"
+    scheda.prepend(figura);
   }
 
   // Link a una pagina collegata (es. il calcolatore di subnet), solo se presente

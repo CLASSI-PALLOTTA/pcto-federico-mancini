@@ -36,8 +36,13 @@
        <header> contiene il nome e il menu di navigazione, che resta fisso in alto -->
   <header class="intestazione">
     <div class="contenitore intestazione__riga">
-      <!-- Il nome è anche un link che riporta all'inizio della pagina -->
-      <a class="intestazione__nome" href="#chi-sono">Federico Mancini</a>
+      <!-- Il nome è anche un link che riporta alla Home.
+           Il quadratino "FM" è un piccolo logo fatto solo con HTML e CSS:
+           aria-hidden lo nasconde ai lettori di schermo, che leggono già il nome -->
+      <a class="intestazione__nome" href="#home">
+        <span class="logo" aria-hidden="true">FM</span>
+        Federico Mancini
+      </a>
 
       <!-- Pulsante del menu, visibile solo su telefono (lo nasconde il CSS su schermi larghi).
            aria-expanded dice ai lettori di schermo se il menu è aperto (true) o chiuso (false);
@@ -53,6 +58,7 @@
 
       <nav id="menu-principale" class="menu" aria-label="Menu principale">
         <ul class="menu__lista">
+          <li><a href="#home">Home</a></li>
           <li><a href="#chi-sono">Chi sono</a></li>
           <li><a href="#stage">Stage in azienda</a></li>
           <li><a href="#attivita-personali">Attività personali</a></li>
@@ -69,10 +75,56 @@
 
   <main>
 
+    <!-- ===================== HOME =====================
+         La prima sezione che si vede aprendo il sito: nome, una riga di
+         presentazione, due pulsanti e tre riquadri che portano alle altre sezioni -->
+    <section id="home" class="sezione sezione--home">
+      <div class="contenitore">
+        <!-- Parte alta ("hero"): la prima cosa che si vede -->
+        <div class="hero">
+          <p class="hero__sopratitolo">Portfolio PCTO · Esame di Stato</p>
+          <!-- h1 = il titolo più importante della pagina: il mio nome -->
+          <h1 class="hero__titolo" tabindex="-1">Federico Mancini</h1>
+          <p class="hero__testo">Studente del quinto anno di Informatica e Telecomunicazioni all'IIS Marconi Pieralisi di Jesi.</p>
+
+          <div class="hero__pulsanti">
+            <a class="pulsante" href="#chi-sono">Chi sono</a>
+            <!-- Stesso PDF del pulsante in "Chi sono"; pulsante--contorno lo fa
+                 vedere solo con il bordo, così si distingue da quello principale -->
+            <a class="pulsante pulsante--contorno" href="src/curriculum-federico-mancini.pdf" download>Scarica il curriculum</a>
+          </div>
+        </div>
+
+        <!-- Tre riquadri di collegamento alle sezioni. Ogni riquadro è tutto un link -->
+        <div class="collegamenti">
+          <a class="collegamento" href="#chi-sono">
+            <span class="collegamento__titolo">Chi sono</span>
+            <span class="collegamento__testo">Il mio percorso scolastico e il mio tempo libero.</span>
+            <!-- La freccia è solo decorativa -->
+            <span class="collegamento__freccia" aria-hidden="true">→</span>
+          </a>
+          <a class="collegamento" href="#stage">
+            <span class="collegamento__titolo">Stage in azienda</span>
+            <span class="collegamento__testo">La Formazione Scuola Lavoro al Comune di Montecarotto.</span>
+            <span class="collegamento__freccia" aria-hidden="true">→</span>
+          </a>
+          <a class="collegamento" href="#attivita-personali">
+            <span class="collegamento__titolo">Attività personali</span>
+            <span class="collegamento__testo">La vendemmia e il calcolatore di subnet.</span>
+            <span class="collegamento__freccia" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== SEZIONE 1: CHI SONO ===================== -->
     <section id="chi-sono" class="sezione">
       <div class="contenitore">
-        <h1 class="sezione__titolo" tabindex="-1">Chi sono</h1>
+        <h2 class="sezione__titolo" tabindex="-1">Chi sono</h2>
+
+        <!-- "due-colonne": su computer il testo sta a sinistra e il riquadro
+             "In breve" a destra; su telefono il riquadro va sotto al testo -->
+        <div class="due-colonne">
 
         <!-- Testo di presentazione: un paragrafo (<p>) per ogni argomento.
              Il div "testo" limita la larghezza delle righe, così si leggono meglio -->
@@ -93,10 +145,29 @@
           <p>Nel tempo libero frequento la palestra da circa due anni. Sono riuscito a mantenere una buona costanza, a parte un periodo in cui avevo perso la motivazione. Con gli amici esco per fare due chiacchiere e a volte giochiamo insieme a calcio.</p>
         </div>
 
-        <!-- Pulsante per scaricare il curriculum.
-             L'attributo "download" dice al browser di scaricare il file invece di aprirlo.
-             Il file è in src/curriculum-federico-mancini.pdf -->
-        <a class="pulsante" href="src/curriculum-federico-mancini.pdf" download>Scarica il curriculum</a>
+        <!-- Riquadro "In breve": i dati principali a colpo d'occhio.
+             <aside> indica un contenuto di contorno, collegato al testo principale.
+             <dl> è una "lista di definizioni": <dt> è il nome del dato, <dd> il valore -->
+        <aside class="riquadro" aria-label="In breve">
+          <h3 class="riquadro__titolo">In breve</h3>
+          <dl class="dati">
+            <dt>Scuola</dt>
+            <dd>IIS Marconi Pieralisi, Jesi</dd>
+            <dt>Indirizzo</dt>
+            <dd>Informatica e Telecomunicazioni</dd>
+            <dt>Anno</dt>
+            <dd>Quinto</dd>
+            <dt>Tempo libero</dt>
+            <dd>Palestra e calcio con gli amici</dd>
+          </dl>
+
+          <!-- Pulsante per scaricare il curriculum.
+               L'attributo "download" dice al browser di scaricare il file invece di aprirlo.
+               Il file è in src/curriculum-federico-mancini.pdf -->
+          <a class="pulsante" href="src/curriculum-federico-mancini.pdf" download>Scarica il curriculum</a>
+        </aside>
+
+        </div>
       </div>
     </section>
 
@@ -104,6 +175,27 @@
     <section id="stage" class="sezione">
       <div class="contenitore">
         <h2 class="sezione__titolo" tabindex="-1">La mia esperienza di Formazione Scuola Lavoro</h2>
+
+        <!-- Riquadri riassuntivi dello stage: i dati principali prima del testo.
+             Anche qui uso una <dl>: ogni coppia <div><dt><dd> è un riquadro -->
+        <dl class="riepilogo">
+          <div class="riepilogo__voce">
+            <dt>Ente</dt>
+            <dd>Comune di Montecarotto (AN)</dd>
+          </div>
+          <div class="riepilogo__voce">
+            <dt>Ufficio</dt>
+            <dd>Anagrafe</dd>
+          </div>
+          <div class="riepilogo__voce">
+            <dt>Periodi</dt>
+            <dd>28 maggio – 6 giugno 2026<br>7 – 21 settembre 2026</dd>
+          </div>
+          <div class="riepilogo__voce">
+            <dt>Orario</dt>
+            <dd>8:30 – 13:00<br>giovedì anche 15:00 – 18:00</dd>
+          </div>
+        </dl>
 
         <!-- <figure> raggruppa un'immagine con la sua didascalia (<figcaption>).
              La foto viene da Wikimedia Commons con licenza CC BY-SA 3.0:
@@ -165,9 +257,15 @@
   </main>
 
   <!-- ===================== PIÈ DI PAGINA ===================== -->
+  <!-- Su computer: scritta a sinistra e link a destra; su telefono uno sotto l'altro -->
   <footer class="pie">
-    <div class="contenitore">
-      <p>Sito realizzato da Federico Mancini per l'esame di Stato.</p>
+    <div class="contenitore pie__riga">
+      <p class="pie__testo">Sito realizzato da Federico Mancini per l'esame di Stato.</p>
+      <!-- Link utili, raccolti in una piccola zona di navigazione -->
+      <nav class="pie__link" aria-label="Link utili">
+        <a href="src/curriculum-federico-mancini.pdf" download>Curriculum (PDF)</a>
+        <a href="calcolatore-subnet.html">Calcolatore di subnet</a>
+      </nav>
     </div>
   </footer>
 

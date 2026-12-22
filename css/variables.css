@@ -18,6 +18,12 @@
   --colore-accento-scuro: #08513A; /* verde più scuro, quando passo sopra col mouse */
   --colore-bordo: #DDD8CC;         /* linee sottili di separazione */
   --colore-errore: #9B1C1C;        /* rosso scuro per i messaggi di errore */
+  --colore-accento-chiaro: #E3F1EA; /* verde chiarissimo: voce attiva del menu, sfondi leggeri */
+
+  /* Ombre morbide per schede e foto: una piccola e una più grande (al passaggio del mouse).
+     rgba(30, 42, 50, ...) è il colore del testo reso trasparente */
+  --ombra: 0 1px 2px rgba(30, 42, 50, 0.06), 0 4px 12px rgba(30, 42, 50, 0.06);
+  --ombra-grande: 0 2px 4px rgba(30, 42, 50, 0.06), 0 12px 28px rgba(30, 42, 50, 0.12);
 
   /* Ho controllato il contrasto: testo scuro su sfondo carta e verde su carta
      superano il livello minimo consigliato (4,5:1), quindi si leggono bene */
@@ -33,6 +39,6 @@
   --spazio-medio: 1rem;
   --spazio-grande: 2rem;
   --spazio-sezione: 4rem;       /* spazio sopra e sotto ogni sezione */
-  --raggio-bordi: 6px;          /* quanto sono arrotondati gli angoli */
+  --raggio-bordi: 10px;         /* quanto sono arrotondati gli angoli */
   --altezza-menu: 4rem;         /* altezza della barra in alto */
 }

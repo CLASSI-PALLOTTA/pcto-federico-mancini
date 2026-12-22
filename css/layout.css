@@ -22,9 +22,17 @@ html {
   scroll-padding-top: var(--altezza-menu);
 }
 
+/* Sfondo "a quadretti" come un foglio di quaderno: sono due sfumature
+   (linear-gradient) larghe 1px, ripetute ogni 28px. Una disegna le righe
+   orizzontali, l'altra (ruotata di 90 gradi) quelle verticali.
+   Il colore è il blu-grigio del testo quasi trasparente (0.035) */
 body {
   margin: 0;
   background-color: var(--colore-sfondo);
+  background-image:
+    linear-gradient(rgba(30, 42, 50, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 42, 50, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: var(--colore-testo);
   font-family: var(--font-testo);
   font-size: 1.0625rem;  /* circa 17px: un po' più grande del normale per leggere meglio */
@@ -73,7 +81,10 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: var(--colore-sfondo);
+  /* Sfondo color carta leggermente trasparente (0.85) e "sfocatura" di quello che
+     passa sotto (backdrop-filter): effetto vetro smerigliato quando si scorre */
+  background-color: rgba(247, 245, 240, 0.85);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--colore-bordo);
 }
 
@@ -88,12 +99,30 @@ button:focus-visible {
   min-height: var(--altezza-menu);
 }
 
+/* inline-flex mette il logo e il nome uno accanto all'altro, centrati in altezza */
 .intestazione__nome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--font-titoli);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--colore-testo);
   text-decoration: none;
+}
+
+/* Logo "FM": un quadratino verde con le iniziali in bianco.
+   display: grid + place-items: center centrano le lettere nel quadrato */
+.logo {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 8px;
+  background-color: var(--colore-accento);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
 }
 
 /* Pulsante "Menu" (si vede solo su telefono) */
@@ -128,10 +157,13 @@ button:focus-visible {
 
 .menu__lista a {
   display: block;
-  padding: var(--spazio-piccolo) 0;
+  padding: var(--spazio-piccolo) 0.9rem;
   color: var(--colore-testo);
   text-decoration: none;
   font-weight: 600;
+  border-radius: 999px;   /* valore molto grande = forma a "pillola" */
+  /* transition rende morbido il cambio di colore al passaggio del mouse */
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .menu__lista a:hover {
@@ -145,9 +177,7 @@ button:focus-visible {
    Le parentesi quadre [ ] selezionano gli elementi con quell'attributo */
 .menu__lista a[aria-current="page"] {
   color: var(--colore-accento);
-  text-decoration: underline;
-  text-decoration-thickness: 3px;   /* sottolineatura spessa, come un evidenziatore */
-  text-underline-offset: 6px;       /* un po' staccata dal testo */
+  background-color: var(--colore-accento-chiaro);   /* "pillola" verde chiaro dietro la voce */
 }
 
 /* =========================================================
@@ -170,14 +200,30 @@ button:focus-visible {
   border-bottom: none;   /* la linea di separazione non serve, si vede una sola sezione */
 }
 
-/* ...tranne quella con la classe "sezione--attiva", messa da app.js */
+/* ...tranne quella con la classe "sezione--attiva", messa da app.js.
+   Quando compare, parte l'animazione "comparsa" (definita qui sotto) */
 .js .sezione--attiva {
   display: block;
+  animation: comparsa 0.35s ease-out;
 }
 
-/* Il titolo riceve il focus quando cambio sezione (vedi app.js):
-   non serve il contorno, perché non è un elemento cliccabile */
-.sezione__titolo:focus {
+/* @keyframes descrive un'animazione: la sezione parte trasparente e
+   un po' più in basso, poi diventa visibile salendo al suo posto */
+@keyframes comparsa {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* I titoli ricevono il focus quando cambio sezione (vedi app.js):
+   non serve il contorno, perché non sono elementi cliccabili */
+.sezione__titolo:focus,
+.hero__titolo:focus {
   outline: none;
 }
 
@@ -216,8 +262,15 @@ button:focus-visible {
   margin: 0 0 var(--spazio-grande);
 }
 
+/* La foto è larga quanto il contenuto ma alta al massimo 26rem.
+   object-fit: cover la ritaglia ai bordi invece di schiacciarla,
+   come fa la "zoom" di una foto sul telefono */
 .foto img {
+  width: 100%;
+  max-height: 26rem;
+  object-fit: cover;
   border-radius: var(--raggio-bordi);
+  box-shadow: var(--ombra);   /* ombra morbida sotto la foto */
 }
 
 /* Riga piccola con autore e licenza della foto, obbligatoria
@@ -241,16 +294,141 @@ button:focus-visible {
 .pulsante {
   display: inline-block;
   margin-top: var(--spazio-medio);
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem 1.4rem;
   background-color: var(--colore-accento);
   color: #FFFFFF;             /* bianco sul verde: contrasto buono */
   font-weight: 600;
   text-decoration: none;
-  border-radius: var(--raggio-bordi);
+  border: 2px solid var(--colore-accento);
+  border-radius: 999px;       /* pulsante a "pillola", come le voci del menu */
+  transition: background-color 0.2s, transform 0.2s;
 }
 
+/* Al passaggio del mouse il pulsante diventa più scuro e sale di 2 pixel */
 .pulsante:hover {
   background-color: var(--colore-accento-scuro);
+  border-color: var(--colore-accento-scuro);
+  transform: translateY(-2px);
+}
+
+/* Variante con solo il bordo (es. "Scarica il curriculum" nella Home) */
+.pulsante--contorno {
+  background-color: transparent;
+  color: var(--colore-accento);
+}
+
+.pulsante--contorno:hover {
+  background-color: var(--colore-accento-chiaro);
+  border-color: var(--colore-accento);
+}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+
+/* La Home ha più spazio sopra, e uno sfondo decorativo:
+   due "macchie" di verde molto chiaro fatte con radial-gradient
+   (una sfumatura circolare che va dal colore al trasparente) */
+.sezione--home {
+  padding-top: 5rem;
+  background-image:
+    radial-gradient(circle at 85% 10%, rgba(11, 110, 79, 0.10), transparent 40%),
+    radial-gradient(circle at 5% 55%, rgba(11, 110, 79, 0.07), transparent 30%);
+}
+
+.hero {
+  max-width: 40rem;
+  margin-bottom: 3.5rem;
+}
+
+/* Piccola scritta sopra il nome, in maiuscolo e spaziata */
+.hero__sopratitolo {
+  margin: 0 0 var(--spazio-piccolo);
+  font-family: var(--font-titoli);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--colore-accento);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Il nome in grande. clamp(min, preferito, max) sceglie una grandezza
+   che cresce con la larghezza dello schermo (vw), ma resta tra 2.5rem e 4rem */
+.hero__titolo {
+  margin: 0 0 var(--spazio-medio);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  line-height: 1.05;
+}
+
+.hero__testo {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--colore-testo-secondario);
+}
+
+/* I due pulsanti uno accanto all'altro (vanno a capo se non c'è spazio) */
+.hero__pulsanti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spazio-medio);
+  margin-top: var(--spazio-medio);
+}
+
+/* Riquadri di collegamento alle sezioni: su telefono uno sotto l'altro */
+.collegamenti {
+  display: grid;
+  gap: var(--spazio-medio);
+}
+
+/* Ogni riquadro è un link: bianco, con ombra, e "position: relative"
+   così la freccia può essere posizionata nell'angolo */
+.collegamento {
+  position: relative;
+  display: block;
+  /* più spazio a destra (3rem) per lasciare posto alla freccia */
+  padding: 1.5rem 3rem 1.5rem 1.5rem;
+  background-color: var(--colore-superficie);
+  border: 1px solid var(--colore-bordo);
+  border-top: 4px solid var(--colore-accento);
+  border-radius: var(--raggio-bordi);
+  box-shadow: var(--ombra);
+  color: var(--colore-testo);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Al passaggio del mouse (o con la tastiera) il riquadro si alza un po' */
+.collegamento:hover,
+.collegamento:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--ombra-grande);
+}
+
+.collegamento__titolo {
+  display: block;
+  font-family: var(--font-titoli);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.collegamento__testo {
+  display: block;
+  color: var(--colore-testo-secondario);
+}
+
+/* Freccia nell'angolo in alto a destra; si sposta un po' al passaggio del mouse */
+.collegamento__freccia {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  font-size: 1.3rem;
+  color: var(--colore-accento);
+  transition: transform 0.2s;
+}
+
+.collegamento:hover .collegamento__freccia {
+  transform: translateX(4px);
 }
 
 /* =========================================================
@@ -263,6 +441,9 @@ button:focus-visible {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spazio-grande);
+  /* align-items: start: ogni scheda è alta quanto il suo contenuto,
+     invece di allungarsi come la scheda più alta della riga */
+  align-items: start;
 }
 
 /* Ogni scheda: bianca, con il bordo sinistro verde come un segnalibro */
@@ -272,6 +453,13 @@ button:focus-visible {
   border-left: 5px solid var(--colore-accento);
   border-radius: var(--raggio-bordi);
   padding: var(--spazio-grande) var(--spazio-medio);
+  box-shadow: var(--ombra);
+  transition: box-shadow 0.2s;
+}
+
+/* Al passaggio del mouse l'ombra diventa più grande */
+.scheda:hover {
+  box-shadow: var(--ombra-grande);
 }
 
 .scheda__titolo {
@@ -296,9 +484,34 @@ button:focus-visible {
   margin: 0;
 }
 
-/* Foto dentro una scheda: sta in fondo, con un po' di spazio sopra */
+/* Foto dentro una scheda: sta in cima come "copertina", con spazio sotto.
+   Qui la foto è più bassa (14rem) di quella dello stage */
 .scheda__foto {
-  margin: var(--spazio-medio) 0 0;
+  margin: 0 0 var(--spazio-medio);
+}
+
+.scheda__foto img {
+  max-height: 14rem;
+}
+
+/* Etichette sotto il titolo: piccole "pillole" verde chiaro in fila.
+   list-style: none toglie i pallini dell'elenco */
+.etichette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0 0 var(--spazio-medio);
+  padding: 0;
+}
+
+.etichette li {
+  padding: 0.15rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--colore-accento);
+  background-color: var(--colore-accento-chiaro);
+  border-radius: 999px;
 }
 
 /* Messaggio mostrato se data/catalogo.json non si carica */
@@ -312,20 +525,136 @@ button:focus-visible {
 }
 
 /* Link in fondo a una scheda (es. "Apri il calcolatore") */
+/* Ha lo stesso aspetto del pulsante "con il bordo" */
 .scheda__link {
   display: inline-block;
-  margin-top: var(--spazio-medio);
+  margin-top: var(--spazio-grande);
+  padding: 0.6rem 1.2rem;
   font-weight: 600;
+  color: var(--colore-accento);
+  text-decoration: none;
+  border: 2px solid var(--colore-accento);
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+
+.scheda__link:hover {
+  background-color: var(--colore-accento-chiaro);
 }
 
 /* =========================================================
    PIÈ DI PAGINA
    ========================================================= */
 .pie {
+  margin-top: var(--spazio-grande);
   padding: var(--spazio-grande) 0;
   color: var(--colore-testo-secondario);
   font-size: 0.95rem;
-  text-align: center;
+  border-top: 1px solid var(--colore-bordo);
+}
+
+/* Su telefono scritta e link uno sotto l'altro (flex-direction: column) */
+.pie__riga {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spazio-piccolo);
+}
+
+.pie__testo {
+  margin: 0;
+}
+
+.pie__link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spazio-grande);
+}
+
+.pie__link a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pie__link a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   RIQUADRO "IN BREVE" (Chi sono)
+   ========================================================= */
+
+/* Su telefono testo e riquadro sono uno sotto l'altro.
+   Su computer diventano due colonne (vedi @media in fondo) */
+.due-colonne {
+  display: grid;
+  gap: var(--spazio-grande);
+  align-items: start;
+}
+
+/* Riquadro bianco con ombra e bordo verde in alto */
+.riquadro {
+  background-color: var(--colore-superficie);
+  border: 1px solid var(--colore-bordo);
+  border-top: 4px solid var(--colore-accento);
+  border-radius: var(--raggio-bordi);
+  box-shadow: var(--ombra);
+  padding: 1.5rem;
+}
+
+.riquadro__titolo {
+  margin: 0 0 var(--spazio-medio);
+  font-size: 1.1rem;
+}
+
+/* Elenco dei dati: il nome (dt) piccolo e grigio, il valore (dd) sotto */
+.dati {
+  margin: 0;
+}
+
+.dati dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--colore-testo-secondario);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dati dd {
+  margin: 0 0 var(--spazio-medio);
+  font-weight: 600;
+}
+
+/* =========================================================
+   RIQUADRI RIASSUNTIVI (Stage)
+   ========================================================= */
+
+/* Griglia: su telefono 2 colonne, su computer 4 (vedi @media).
+   minmax(0, 1fr) fa sì che le colonne non si allarghino oltre lo spazio */
+.riepilogo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spazio-medio);
+  margin: 0 0 var(--spazio-grande);
+}
+
+.riepilogo__voce {
+  background-color: var(--colore-accento-chiaro);
+  border-radius: var(--raggio-bordi);
+  padding: var(--spazio-medio);
+}
+
+.riepilogo__voce dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--colore-accento);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.riepilogo__voce dd {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 /* =========================================================
@@ -348,8 +677,32 @@ button:focus-visible {
   /* Le voci del menu una accanto all'altra */
   .menu__lista {
     display: flex;
-    gap: var(--spazio-grande);
+    gap: 0.25rem;
     padding: 0;
+  }
+
+  /* I tre riquadri della Home uno accanto all'altro */
+  .collegamenti {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Chi sono: testo a sinistra (prende lo spazio che resta, 1fr),
+     riquadro "In breve" a destra, largo 18rem */
+  .due-colonne {
+    grid-template-columns: 1fr 18rem;
+    gap: 3rem;
+  }
+
+  /* Stage: i 4 riquadri riassuntivi su una riga */
+  .riepilogo {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Piè di pagina: scritta a sinistra e link a destra */
+  .pie__riga {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 
   .sezione__titolo {
@@ -370,5 +723,27 @@ button:focus-visible {
 
   .scheda {
     padding: var(--spazio-grande);
+  }
+}
+
+/* Chi ha chiesto al sistema operativo di ridurre le animazioni
+   (impostazione di accessibilità) non vede movimenti */
+@media (prefers-reduced-motion: reduce) {
+  .js .sezione--attiva {
+    animation: none;
+  }
+
+  .pulsante,
+  .collegamento,
+  .collegamento__freccia,
+  .menu__lista a,
+  .scheda {
+    transition: none;
+  }
+
+  .pulsante:hover,
+  .collegamento:hover,
+  .collegamento:hover .collegamento__freccia {
+    transform: none;
   }
 }
