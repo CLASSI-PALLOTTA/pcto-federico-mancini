@@ -1,0 +1,587 @@
+/* =========================================================
+   subnet.css – stile del progetto "Calcolatore di subnet".
+   È separato dal CSS del portfolio: il progetto ha un aspetto
+   tutto suo, scuro, da "strumento tecnico", con colori al neon.
+   ========================================================= */
+
+/* --- Variabili (come nel sito, ma con valori diversi) --- */
+:root {
+  --sfondo: #0A0F1C;            /* blu notte quasi nero */
+  --pannello: #111A2E;          /* blu scuro per i riquadri */
+  --bordo: #24324F;             /* bordi sottili */
+  --testo: #E6EDF7;             /* bianco leggermente azzurro */
+  --testo-tenue: #9AA8C2;       /* grigio azzurro per le note */
+  --ciano: #22D3EE;             /* colore della parte di RETE */
+  --rosa: #F472B6;              /* colore della parte HOST */
+  --errore: #FCA5A5;            /* rosso chiaro, leggibile su sfondo scuro */
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --font-testo: "Inter", "Segoe UI", Arial, sans-serif;
+  --raggio: 12px;
+  /* color-scheme: dark dice al browser che la pagina è scura:
+     così anche le barre di scorrimento e i campi "di sistema" diventano scuri */
+  color-scheme: dark;
+  /* Contrasto controllato: testo, ciano e rosa su sfondo scuro superano 4,5:1 */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Sfondo con una griglia leggera, come un foglio a quadretti "digitale".
+   Sono due sfumature (linear-gradient) da 1px ripetute ogni 32px:
+   una fa le righe orizzontali, l'altra le verticali */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--sfondo);
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--testo);
+  font-family: var(--font-testo);
+  line-height: 1.6;
+}
+
+code {
+  font-family: var(--font-mono);
+  color: var(--ciano);
+}
+
+a {
+  color: var(--ciano);
+}
+
+/* Contorno visibile per chi naviga con la tastiera */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ciano);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   BARRA IN ALTO
+   ========================================================= */
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.barra__logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ciano);
+}
+
+/* Il trattino basso lampeggia come il cursore di un terminale.
+   @keyframes definisce l'animazione: a metà diventa trasparente */
+.barra__cursore {
+  animation: lampeggia 1s steps(1) infinite;
+}
+
+@keyframes lampeggia {
+  50% { opacity: 0; }
+}
+
+.barra__indietro {
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.barra__indietro:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   CONTENUTO
+   ========================================================= */
+.pagina {
+  max-width: 1080px;   /* abbastanza larga da far stare le tabelle senza scorrere */
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.intro__sopratitolo {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--rosa);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Titolo con un leggero "bagliore" (text-shadow) color ciano */
+.intro__titolo {
+  margin: 0.25rem 0 1rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.8rem, 6vw, 3rem);   /* clamp: grandezza che si adatta allo schermo, tra un minimo e un massimo */
+  line-height: 1.1;
+  text-shadow: 0 0 24px rgba(34, 211, 238, 0.45);
+}
+
+.intro__testo {
+  max-width: 65ch;
+  color: var(--testo-tenue);
+}
+
+/* Riquadro generico (usato dal modulo e dai risultati) */
+.pannello {
+  background-color: var(--pannello);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 1.25rem;
+  margin-top: 2rem;
+}
+
+/* Titolo dentro un riquadro (es. "Sottoreti", "I 32 bit...") */
+.pannello__titolo {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+/* Breve spiegazione all'inizio di ogni strumento */
+.pannello__spiegazione {
+  margin: 0 0 1.25rem;
+  color: var(--testo-tenue);
+  max-width: 70ch;
+}
+
+/* =========================================================
+   SCHEDE (TAB) PER SCEGLIERE LO STRUMENTO
+   ========================================================= */
+
+/* I pulsanti delle schede sono in fila e vanno a capo su telefono */
+.schede {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.scheda-btn {
+  padding: 0.6rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--testo-tenue);
+  background-color: var(--pannello);
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.scheda-btn:hover {
+  color: var(--testo);
+  border-color: var(--ciano);
+}
+
+/* Scheda attiva: aria-pressed="true" lo mette subnet.js.
+   Uso lo stesso attributo sia per l'accessibilità sia per lo stile */
+.scheda-btn[aria-pressed="true"] {
+  color: var(--sfondo);
+  background-color: var(--ciano);
+  border-color: var(--ciano);
+}
+
+/* Il pannello del modulo sta subito sotto le schede */
+.strumento > .pannello:first-child {
+  margin-top: 1rem;
+}
+
+/* =========================================================
+   MODULO
+   ========================================================= */
+
+/* Spazio sotto i campi quando sono uno sotto l'altro (VLSM, supernetting) */
+.pannello > .campo {
+  margin-bottom: 1rem;
+}
+
+/* Area di testo su più righe: stesso aspetto dei campi normali.
+   resize: vertical permette di allungarla solo in altezza */
+.campo textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--testo);
+  background-color: var(--sfondo);
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.campo textarea::placeholder {
+  color: #7A8AA8;
+}
+
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--ciano);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+}
+
+/* Su telefono i campi sono uno sotto l'altro (flex-direction: column) */
+.modulo__riga {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
+  margin-bottom: 0.35rem;
+}
+
+.campo input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--testo);
+  background-color: var(--sfondo);
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+}
+
+.campo input::placeholder {
+  color: #7A8AA8;   /* abbastanza chiaro da leggersi bene sullo sfondo scuro */
+}
+
+/* Quando si scrive nel campo, il bordo si illumina */
+.campo input:focus {
+  outline: none;
+  border-color: var(--ciano);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+}
+
+/* La "/" decorativa si vede solo su schermi larghi (vedi @media) */
+.modulo__barra {
+  display: none;
+}
+
+/* Pulsante con sfumatura da ciano a rosa */
+.pulsante {
+  padding: 0.85rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0A0F1C;
+  background-image: linear-gradient(90deg, var(--ciano), var(--rosa));
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;   /* rende morbido il cambio al passaggio del mouse */
+}
+
+.pulsante:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 114, 182, 0.35);
+}
+
+/* Esempi cliccabili, a forma di "pillola" */
+.esempi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.esempi__etichetta {
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
+}
+
+.esempio {
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--testo);
+  background: transparent;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;   /* valore molto grande = bordi completamente arrotondati */
+  cursor: pointer;
+}
+
+.esempio:hover {
+  border-color: var(--ciano);
+  color: var(--ciano);
+}
+
+/* =========================================================
+   RISULTATI
+   ========================================================= */
+
+/* Riquadri dei risultati in una griglia: su telefono 1 colonna,
+   poi tante colonne quante ne entrano, larghe almeno 200px
+   (auto-fill + minmax fanno questo calcolo da soli) */
+.risultato__griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.tessera {
+  background-color: var(--pannello);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 1rem;
+  /* Animazione di comparsa: ogni tessera sale e appare.
+     Il ritardo (--ritardo) lo imposta subnet.js, diverso per ognuna */
+  animation: compari 0.4s ease-out both;
+  animation-delay: var(--ritardo, 0s);
+}
+
+@keyframes compari {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.tessera__nome {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--testo-tenue);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tessera__valore {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  /* break-word manda a capo un indirizzo solo se proprio non entra nella riga:
+     prima prova ad andare a capo negli spazi (es. prima di "/26") */
+  overflow-wrap: break-word;
+}
+
+/* Le tessere di rete in ciano, quelle degli host in rosa */
+.tessera--rete .tessera__valore { color: var(--ciano); }
+.tessera--host .tessera__valore { color: var(--rosa); }
+
+/* --- Vista dei 32 bit --- */
+
+/* 4 gruppi (ottetti) da 8 bit; su telefono vanno a capo */
+.bit__ottetti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bit__ottetto {
+  display: flex;
+  gap: 3px;
+}
+
+/* Ogni bit è un quadratino con dentro 0 o 1 */
+.bit {
+  width: 1.6rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;   /* centra il numero dentro il quadratino */
+  font-family: var(--font-mono);
+  font-weight: 700;
+  border-radius: 4px;
+  animation: compari 0.3s ease-out both;
+  animation-delay: var(--ritardo, 0s);
+}
+
+/* Bit della parte di rete: ciano. Bit della parte host: rosa */
+.bit--rete {
+  color: var(--sfondo);
+  background-color: var(--ciano);
+}
+
+.bit--host {
+  color: var(--sfondo);
+  background-color: var(--rosa);
+}
+
+/* Legenda dei colori sotto i bit */
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--testo-tenue);
+}
+
+.legenda__colore {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.1rem;
+  border-radius: 3px;
+}
+
+.nota {
+  color: var(--testo-tenue);
+  font-size: 0.95rem;
+}
+
+/* --- Tabelle (subnetting e VLSM) --- */
+
+/* Su telefono la tabella è più larga dello schermo: invece di
+   rompere la pagina, scorre in orizzontale dentro questo contenitore */
+.tabella-scorrimento {
+  overflow-x: auto;
+}
+
+.tabella {
+  width: 100%;
+  border-collapse: collapse;   /* unisce i bordi delle celle vicine */
+  font-size: 0.9rem;
+}
+
+.tabella th,
+.tabella td {
+  padding: 0.55rem 0.6rem;
+  text-align: left;
+  white-space: nowrap;         /* gli indirizzi non vanno a capo */
+  border-bottom: 1px solid var(--bordo);
+}
+
+.tabella th {
+  white-space: normal;         /* le intestazioni lunghe possono andare a capo */
+  vertical-align: bottom;
+  font-size: 0.8rem;
+  color: var(--testo-tenue);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tabella td {
+  font-family: var(--font-mono);
+}
+
+/* La colonna con l'indirizzo di rete è in ciano (la classe la mette subnet.js) */
+.tabella .tabella__rete {
+  color: var(--ciano);
+}
+
+/* Riga sotto il mouse leggermente evidenziata */
+.tabella tbody tr:hover {
+  background-color: rgba(34, 211, 238, 0.06);
+}
+
+/* --- Elenco delle reti in binario (supernetting) --- */
+.elenco-binario {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.elenco-binario li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.elenco-binario__rete {
+  font-family: var(--font-mono);
+  min-width: 11rem;
+}
+
+.binario {
+  overflow-wrap: anywhere;
+}
+
+/* Bit in comune a tutte le reti: ciano e in grassetto. Gli altri: spenti */
+.binario__comune {
+  color: var(--ciano);
+  font-weight: 700;
+}
+
+.binario__resto {
+  color: #6B7A96;
+}
+
+/* Messaggio di errore */
+.errore {
+  margin-top: 2rem;
+  padding: 1rem;
+  color: var(--errore);
+  border: 1px solid var(--errore);
+  border-radius: var(--raggio);
+  background-color: rgba(252, 165, 165, 0.08);
+}
+
+.piede {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
+}
+
+/* =========================================================
+   SCHERMI LARGHI (da 700px in su)
+   ========================================================= */
+@media (min-width: 700px) {
+  /* I campi tornano su una riga sola, allineati in basso */
+  .modulo__riga {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  /* Nella riga, il primo campo è largo il doppio del secondo */
+  .modulo__riga .campo {
+    flex: 1;
+  }
+
+  .modulo__riga .campo--largo {
+    flex: 2;
+  }
+
+  .modulo__barra {
+    display: block;
+    padding-bottom: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 1.8rem;
+    color: var(--testo-tenue);
+  }
+
+  .pannello {
+    padding: 1.75rem;
+  }
+
+  /* Quadratini dei bit un po' più stretti, così i 4 ottetti
+     stanno tutti su una riga */
+  .bit {
+    width: 1.35rem;
+  }
+
+  .bit__ottetto {
+    gap: 2px;
+  }
+}
+
+/* Chi ha chiesto al sistema di ridurre le animazioni non le vede.
+   È un'impostazione di accessibilità di Windows, macOS, Android e iOS */
+@media (prefers-reduced-motion: reduce) {
+  .tessera,
+  .bit,
+  .barra__cursore {
+    animation: none;
+  }
+
+  .pulsante {
+    transition: none;
+  }
+}

@@ -14,6 +14,12 @@
       "fotoLicenza": "CC BY-SA 3.0",
       "fotoLicenzaLink": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
       "fotoFonteLink": "https://commons.wikimedia.org/wiki/File:Colline_di_Montecarotto_panoramica_vista_mare_2013.jpg"
+    },
+    {
+      "titolo": "Calcolatore di subnet",
+      "descrizione": "Subnetting, VLSM e supernetting sono tra gli argomenti di Sistemi e reti che ho trovato più difficili. Per questo ho deciso di realizzare un calcolatore che li mettesse in pratica, facendomi aiutare dall'intelligenza artificiale. Il risultato è una pagina web con quattro strumenti per le reti IPv4. L'analisi parte da un indirizzo IP e dalla subnet mask e calcola indirizzo di rete, broadcast, primo e ultimo host e numero di host, mostrando anche i 32 bit dell'indirizzo divisi tra parte di rete e parte host. Il subnetting divide una rete in sottoreti tutte uguali, prendendo in prestito i bit necessari dalla parte host. Il VLSM assegna a ogni LAN una sottorete della grandezza giusta in base al numero di host, partendo dalla LAN più grande. Il supernetting fa il contrario: unisce più reti in una rete più grande e controlla se l'aggregazione è perfetta. I calcoli si basano sulle operazioni tra bit: per esempio l'indirizzo di rete si ottiene facendo l'AND tra l'indirizzo IP e la mask. È un progetto separato dal portfolio, con una grafica sua, realizzato in HTML, CSS e JavaScript.",
+      "link": "calcolatore-subnet.html",
+      "linkTesto": "Apri il calcolatore di subnet →"
     }
   ]
 }

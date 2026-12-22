@@ -311,6 +311,13 @@ button:focus-visible {
   background-color: var(--colore-superficie);
 }
 
+/* Link in fondo a una scheda (es. "Apri il calcolatore") */
+.scheda__link {
+  display: inline-block;
+  margin-top: var(--spazio-medio);
+  font-weight: 600;
+}
+
 /* =========================================================
    PIÈ DI PAGINA
    ========================================================= */

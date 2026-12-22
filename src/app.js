@@ -132,6 +132,8 @@ mostraSezione(sezioneDallIndirizzo() || SEZIONE_INIZIALE, false);
      "impressioni"     cosa ne penso
      "foto"            percorso della foto, es. "src/olimpiadi.jpg"
      "fotoAlt"         descrizione della foto (testo alternativo)
+     "link"            indirizzo di una pagina collegata (es. un progetto)
+     "linkTesto"       testo del link, es. "Apri il calcolatore"
    Solo per le foto non mie (es. da Wikimedia Commons), che
    per licenza devono avere i crediti:
      "fotoAutore"      chi ha scattato la foto
@@ -212,6 +214,13 @@ function creaScheda(attivita) {
     }
 
     scheda.appendChild(figura);
+  }
+
+  // Link a una pagina collegata (es. il calcolatore di subnet), solo se presente
+  if (attivita.link) {
+    const link = creaLink(attivita.linkTesto || "Apri", attivita.link);
+    link.className = "scheda__link";
+    scheda.appendChild(link);
   }
 
   return scheda;

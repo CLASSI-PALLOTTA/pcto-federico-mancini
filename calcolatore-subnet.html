@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- Pagina del progetto "Calcolatore di subnet".
+     È un progetto a parte rispetto al portfolio: ha un suo foglio di stile
+     (css/subnet.css) e un suo script (src/subnet.js), e NON usa i file del sito.
+     Ha quattro strumenti, ognuno in una sua "scheda":
+     analisi di un indirizzo, subnetting, VLSM e supernetting. -->
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calcolatore di reti IPv4: analisi di un indirizzo, subnetting a maschera fissa, VLSM e supernetting.">
+  <title>Calcolatore di subnet</title>
+
+  <!-- Font diversi da quelli del portfolio: JetBrains Mono (il carattere "da codice")
+       per numeri e titoli, Inter per i testi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap">
+
+  <!-- Foglio di stile SOLO di questo progetto -->
+  <link rel="stylesheet" href="css/subnet.css">
+</head>
+<body>
+
+  <!-- Barra in alto: nome del progetto e link per tornare al portfolio -->
+  <header class="barra">
+    <span class="barra__logo">subnet<span class="barra__cursore">_</span></span>
+    <a class="barra__indietro" href="index.html#attivita-personali">← Torna al portfolio</a>
+  </header>
+
+  <main class="pagina">
+
+    <!-- Titolo e breve spiegazione -->
+    <section class="intro">
+      <p class="intro__sopratitolo">IPv4 · Sistemi e reti</p>
+      <h1 class="intro__titolo">Calcolatore di subnet</h1>
+      <p class="intro__testo">Quattro strumenti per le reti IPv4: analisi di un indirizzo, subnetting a maschera fissa, VLSM e supernetting. La mask si può scrivere con il prefisso (<code>/24</code>) oppure in formato puntato (<code>255.255.255.0</code>).</p>
+    </section>
+
+    <!-- Se JavaScript è disattivato, il calcolatore non può funzionare: lo dico -->
+    <noscript>
+      <p class="errore">Per usare il calcolatore serve JavaScript attivo nel browser.</p>
+    </noscript>
+
+    <!-- ===================== SCHEDE (TAB) =====================
+         Quattro pulsanti: cliccandone uno, subnet.js mostra il pannello
+         corrispondente e nasconde gli altri.
+         aria-pressed dice ai lettori di schermo quale pulsante è attivo;
+         aria-controls indica l'id del pannello che il pulsante mostra. -->
+    <nav class="schede" aria-label="Strumenti">
+      <button type="button" class="scheda-btn" aria-pressed="true" aria-controls="pannello-analisi">Analisi</button>
+      <button type="button" class="scheda-btn" aria-pressed="false" aria-controls="pannello-subnetting">Subnetting</button>
+      <button type="button" class="scheda-btn" aria-pressed="false" aria-controls="pannello-vlsm">VLSM</button>
+      <button type="button" class="scheda-btn" aria-pressed="false" aria-controls="pannello-supernetting">Supernetting</button>
+    </nav>
+
+    <!-- ===================== 1. ANALISI =====================
+         Un indirizzo IP + mask → rete, broadcast, host, vista dei bit -->
+    <section id="pannello-analisi" class="strumento">
+      <!-- "novalidate" disattiva i controlli automatici del browser:
+           i controlli li fa subnet.js, con messaggi in italiano -->
+      <form id="modulo-analisi" class="pannello" novalidate>
+        <p class="pannello__spiegazione">Scrivi un indirizzo IP e la sua subnet mask: trovi rete, broadcast, primo e ultimo host e i 32 bit dell'indirizzo.</p>
+        <div class="modulo__riga">
+          <!-- Ogni <label> è collegata al suo campo con for="..." = id del campo -->
+          <div class="campo campo--largo">
+            <label for="analisi-ip">Indirizzo IP</label>
+            <input id="analisi-ip" type="text" inputmode="decimal" placeholder="192.168.1.10" autocomplete="off" spellcheck="false">
+          </div>
+          <!-- La "/" tra i due campi è solo decorativa: aria-hidden la nasconde ai lettori di schermo -->
+          <span class="modulo__barra" aria-hidden="true">/</span>
+          <div class="campo">
+            <label for="analisi-mask">Subnet mask</label>
+            <input id="analisi-mask" type="text" inputmode="decimal" placeholder="24" autocomplete="off" spellcheck="false">
+          </div>
+          <button class="pulsante" type="submit">Calcola</button>
+        </div>
+
+        <!-- Esempi già pronti: cliccandone uno, subnet.js riempie i campi e calcola.
+             data-... sono attributi "personalizzati" dove salvo i valori da inserire -->
+        <div class="esempi">
+          <span class="esempi__etichetta">Prova:</span>
+          <button type="button" class="esempio" data-analisi-ip="192.168.1.10" data-analisi-mask="24">192.168.1.10/24</button>
+          <button type="button" class="esempio" data-analisi-ip="172.16.5.200" data-analisi-mask="255.255.255.192">172.16.5.200/26</button>
+          <button type="button" class="esempio" data-analisi-ip="10.20.30.40" data-analisi-mask="20">10.20.30.40/20</button>
+        </div>
+      </form>
+      <!-- Qui subnet.js scrive i risultati o l'errore.
+           aria-live="polite" fa leggere ai lettori di schermo il nuovo contenuto quando cambia -->
+      <div id="risultato-analisi" class="risultato" aria-live="polite"></div>
+    </section>
+
+    <!-- ===================== 2. SUBNETTING (maschera fissa) =====================
+         Una rete + numero di sottoreti → tutte le sottoreti uguali -->
+    <section id="pannello-subnetting" class="strumento" hidden>
+      <form id="modulo-subnetting" class="pannello" novalidate>
+        <p class="pannello__spiegazione">Dividi una rete in sottoreti tutte uguali. Il calcolatore prende in prestito dalla parte host i bit che servono per ottenere almeno il numero di sottoreti richiesto.</p>
+        <div class="modulo__riga">
+          <div class="campo campo--largo">
+            <label for="subnetting-rete">Rete di partenza</label>
+            <input id="subnetting-rete" type="text" placeholder="192.168.1.0/24" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="campo">
+            <label for="subnetting-numero">Numero di sottoreti</label>
+            <input id="subnetting-numero" type="text" inputmode="numeric" placeholder="4" autocomplete="off">
+          </div>
+          <button class="pulsante" type="submit">Calcola</button>
+        </div>
+        <div class="esempi">
+          <span class="esempi__etichetta">Prova:</span>
+          <button type="button" class="esempio" data-subnetting-rete="192.168.1.0/24" data-subnetting-numero="4">192.168.1.0/24 in 4</button>
+          <button type="button" class="esempio" data-subnetting-rete="10.0.0.0/16" data-subnetting-numero="6">10.0.0.0/16 in 6</button>
+        </div>
+      </form>
+      <div id="risultato-subnetting" class="risultato" aria-live="polite"></div>
+    </section>
+
+    <!-- ===================== 3. VLSM =====================
+         Una rete + elenco di LAN con i loro host → una sottorete su misura per ognuna -->
+    <section id="pannello-vlsm" class="strumento" hidden>
+      <form id="modulo-vlsm" class="pannello" novalidate>
+        <p class="pannello__spiegazione">VLSM (Variable Length Subnet Mask) vuol dire sottoreti di grandezza diversa. Scrivi una LAN per riga con il numero di host che le servono: il calcolatore parte dalla più grande e le assegna la sottorete più piccola che basta.</p>
+        <div class="campo">
+          <label for="vlsm-rete">Rete di partenza</label>
+          <input id="vlsm-rete" type="text" placeholder="192.168.10.0/24" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="campo">
+          <label for="vlsm-lan">LAN e host (una per riga, nel formato <code>nome: host</code> oppure solo il numero)</label>
+          <!-- <textarea> è un campo di testo su più righe -->
+          <textarea id="vlsm-lan" rows="5" placeholder="Ufficio: 50&#10;Laboratorio: 25&#10;Segreteria: 10&#10;Collegamento: 2" spellcheck="false"></textarea>
+        </div>
+        <button class="pulsante" type="submit">Calcola</button>
+        <div class="esempi">
+          <span class="esempi__etichetta">Prova:</span>
+          <!-- &#10; dentro un attributo è un "a capo": così l'esempio ha più righe -->
+          <button type="button" class="esempio" data-vlsm-rete="192.168.10.0/24" data-vlsm-lan="Ufficio: 50&#10;Laboratorio: 25&#10;Segreteria: 10&#10;Collegamento: 2">4 LAN in un /24</button>
+        </div>
+      </form>
+      <div id="risultato-vlsm" class="risultato" aria-live="polite"></div>
+    </section>
+
+    <!-- ===================== 4. SUPERNETTING =====================
+         Un elenco di reti → la rete più piccola che le contiene tutte -->
+    <section id="pannello-supernetting" class="strumento" hidden>
+      <form id="modulo-supernetting" class="pannello" novalidate>
+        <p class="pannello__spiegazione">Il supernetting fa il contrario del subnetting: unisce più reti in una sola rete più grande (detta anche aggregazione o riassunto delle rotte). Scrivi una rete per riga.</p>
+        <div class="campo">
+          <label for="supernetting-reti">Reti da unire (una per riga, es. <code>192.168.0.0/24</code>)</label>
+          <textarea id="supernetting-reti" rows="5" placeholder="192.168.0.0/24&#10;192.168.1.0/24&#10;192.168.2.0/24&#10;192.168.3.0/24" spellcheck="false"></textarea>
+        </div>
+        <button class="pulsante" type="submit">Calcola</button>
+        <div class="esempi">
+          <span class="esempi__etichetta">Prova:</span>
+          <button type="button" class="esempio" data-supernetting-reti="192.168.0.0/24&#10;192.168.1.0/24&#10;192.168.2.0/24&#10;192.168.3.0/24">4 reti contigue</button>
+          <button type="button" class="esempio" data-supernetting-reti="10.1.4.0/24&#10;10.1.7.0/24">2 reti non contigue</button>
+        </div>
+      </form>
+      <div id="risultato-supernetting" class="risultato" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer class="piede">
+    <p>Calcolatore di subnet · HTML, CSS e JavaScript</p>
+  </footer>
+
+  <script src="src/subnet.js"></script>
+</body>
+</html>
