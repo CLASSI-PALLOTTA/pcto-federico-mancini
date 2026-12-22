@@ -1,4 +1,19 @@
 {
   "attivitaScuola": [],
-  "attivitaPersonali": []
+  "attivitaPersonali": [
+    {
+      "titolo": "Vendemmia alla Fattoria San Lorenzo",
+      "periodo": "Fine agosto – inizio settembre 2024",
+      "descrizione": "Nel 2024 ho lavorato alla vendemmia alla Fattoria San Lorenzo, un'azienda agricola nella zona di Montecarotto. È stato un lavoro pagato. Lavoravo solo la mattina, tranne alcune volte in cui capitava di lavorare anche il pomeriggio.",
+      "cosaDovevoFare": "Raccoglievo l'uva nelle vigne e caricavo il trattore con i secchi.",
+      "cosaHoAppreso": "Ho imparato cosa significa la fatica: non avendo mai lavorato prima, non l'avevo mai provata.",
+      "impressioni": "C'era un bell'ambiente e parlavo con i colleghi, ma fare su e giù per la vigna è tosta.",
+      "foto": "src/colline-montecarotto.jpg",
+      "fotoAlt": "Le colline intorno a Montecarotto, con campi coltivati, vigne e case sparse sotto un cielo azzurro pieno di nuvole.",
+      "fotoAutore": "Elio Sebastianelli",
+      "fotoLicenza": "CC BY-SA 3.0",
+      "fotoLicenzaLink": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+      "fotoFonteLink": "https://commons.wikimedia.org/wiki/File:Colline_di_Montecarotto_panoramica_vista_mare_2013.jpg"
+    }
+  ]
 }

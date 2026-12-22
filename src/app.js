@@ -132,6 +132,12 @@ mostraSezione(sezioneDallIndirizzo() || SEZIONE_INIZIALE, false);
      "impressioni"     cosa ne penso
      "foto"            percorso della foto, es. "src/olimpiadi.jpg"
      "fotoAlt"         descrizione della foto (testo alternativo)
+   Solo per le foto non mie (es. da Wikimedia Commons), che
+   per licenza devono avere i crediti:
+     "fotoAutore"      chi ha scattato la foto
+     "fotoLicenza"     nome della licenza, es. "CC BY-SA 3.0"
+     "fotoLicenzaLink" indirizzo del testo della licenza
+     "fotoFonteLink"   indirizzo della pagina da cui viene la foto
    --------------------------------------------------------- */
 
 // Crea UNA scheda (un elemento <article>) a partire da un'attività del JSON.
@@ -190,15 +196,50 @@ function creaScheda(attivita) {
   // Foto, solo se presente. "alt" è il testo alternativo: lo leggono i
   // lettori di schermo e compare se l'immagine non si carica.
   if (attivita.foto) {
+    // <figure> raggruppa la foto e la sua didascalia (i crediti)
+    const figura = document.createElement("figure");
+    figura.className = "foto scheda__foto";
+
     const foto = document.createElement("img");
-    foto.className = "scheda__foto";
     foto.src = attivita.foto;
     foto.alt = attivita.fotoAlt || "";
     foto.loading = "lazy"; // la foto si carica solo quando ci si avvicina scorrendo
-    scheda.appendChild(foto);
+    figura.appendChild(foto);
+
+    // Se la foto non è mia, aggiungo sotto la riga con autore e licenza
+    if (attivita.fotoAutore) {
+      figura.appendChild(creaCrediti(attivita));
+    }
+
+    scheda.appendChild(figura);
   }
 
   return scheda;
+}
+
+// Crea la didascalia con i crediti, per esempio:
+// "Foto: Elio Sebastianelli, CC BY-SA 3.0, da Wikimedia Commons (ridimensionata)"
+// dove "CC BY-SA 3.0" e "Wikimedia Commons" sono link.
+function creaCrediti(attivita) {
+  const crediti = document.createElement("figcaption");
+  crediti.className = "foto__crediti";
+
+  // append aggiunge testo o elementi uno dopo l'altro, nell'ordine scritto
+  crediti.append("Foto: " + attivita.fotoAutore + ", ");
+  crediti.append(creaLink(attivita.fotoLicenza, attivita.fotoLicenzaLink));
+  crediti.append(", da ");
+  crediti.append(creaLink("Wikimedia Commons", attivita.fotoFonteLink));
+  crediti.append(" (ridimensionata)");
+
+  return crediti;
+}
+
+// Crea un link <a> con il testo e l'indirizzo indicati
+function creaLink(testo, indirizzo) {
+  const link = document.createElement("a");
+  link.textContent = testo;
+  link.href = indirizzo;
+  return link;
 }
 
 // Mette nella pagina tutte le schede di un elenco, dentro il contenitore indicato.
