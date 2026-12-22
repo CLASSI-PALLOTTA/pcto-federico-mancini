@@ -191,6 +191,17 @@ button:focus-visible {
   display: inline-block;   /* così la linea è lunga quanto il titolo, non tutta la pagina */
 }
 
+/* Blocco di testo normale (es. "Chi sono").
+   max-width: 70ch limita ogni riga a circa 70 caratteri ("ch" è la
+   larghezza di un carattere): righe troppo lunghe stancano gli occhi */
+.testo {
+  max-width: 70ch;
+}
+
+.testo p {
+  margin: 0 0 var(--spazio-medio);
+}
+
 /* Testo provvisorio: in corsivo e grigio, così si vede subito
    che è da sostituire. Da togliere prima della versione finale */
 .testo-provvisorio {
